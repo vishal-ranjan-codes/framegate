@@ -1,0 +1,30 @@
+{
+  "maxBudgetUsd": 0.5,
+  "spentUsd": 0,
+  "creditsSavedEstimateUsd": 0,
+  "approvedSpendIds": [],
+  "entries": [
+    {
+      "id": "shot-0-v1",
+      "timestamp": "2026-12-02T13:47:19.647Z",
+      "shotId": "shot-0",
+      "version": 1,
+      "provider": "hyperframes",
+      "modelId": "hyperframes:kinetic-hook",
+      "costUsd": 0,
+      "dryRun": false,
+      "note": "Rendered locally via HyperFrames ($0)"
+    },
+    {
+      "id": "shot-2-v1",
+      "timestamp": "2026-12-02T13:47:54.034Z",
+      "shotId": "shot-2",
+      "version": 1,
+      "provider": "hyperframes",
+      "modelId": "hyperframes:cta-outro",
+      "costUsd": 0,
+      "dryRun": false,
+      "note": "Rendered locally via HyperFrames ($0)"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "historyId": "d2c633e0-4f6d-4fbb-ab35-4ff027e1c42c",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "index.html": {
+      "hash": "e7dc3c7284808f4d1259c74fc6574a44d49e014f8442d5b7da2f478a7c34cc20",
+      "content": "C:\\Users\\vranj\\.cache\\hyperframes\\history\\d2c633e0-4f6d-4fbb-ab35-4ff027e1c42c\\blobs\\e7\\e7dc3c7284808f4d1259c74fc6574a44d49e014f8442d5b7da2f478a7c34cc20"
+    },
+    "tokens.css": {
+      "hash": "e1a9bc304b58f4f5a15a32cd59f8b050d6835a4f0a3a7a8ce1dc96a2dc597cdb",
+      "content": "C:\\Users\\vranj\\.cache\\hyperframes\\history\\d2c633e0-4f6d-4fbb-ab35-4ff027e1c42c\\blobs\\e1\\e1a9bc304b58f4f5a15a32cd59f8b050d6835a4f0a3a7a8ce1dc96a2dc597cdb"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "3d5eb7b1-7aa0-4d67-ab0c-45251ba4d04d",
+      "completedAt": 1796219273810,
+      "output": "D:\\Website\\framegate\\projects\\nexusos-launch\\artifacts\\shots\\shot-2\\v1.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

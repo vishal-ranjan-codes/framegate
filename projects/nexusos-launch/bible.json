@@ -1,0 +1,18 @@
+{
+  "projectId": "nexusos-launch",
+  "brandId": "nexusos",
+  "brandSnapshotHash": "fnv1a_d73ae049",
+  "aspectRatio": "16:9",
+  "targetDurationSec": 10.5,
+  "styleDirectives": [
+    "Clean architectural glass startup office style",
+    "Sun-drenched golden-hour lighting with crisp emerald workflow accents",
+    "Clean lower third framing"
+  ],
+  "negativePrompt": "No messy desks; No neon pink cyberpunk; No garbled on-screen text",
+  "audio": {
+    "narration": "none",
+    "music": "shared_bed",
+    "captions": "hyperframes"
+  }
+}

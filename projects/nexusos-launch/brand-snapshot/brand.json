@@ -1,0 +1,29 @@
+{
+  "id": "nexusos",
+  "name": "NexusOS",
+  "tagline": "YOUR WORK ON AUTOPILOT",
+  "palette": {
+    "primary": "#10B981",
+    "secondary": "#1E293B",
+    "bg": "#090D16",
+    "surface": "#111827",
+    "text": "#F8FAFC",
+    "accent": "#34D399"
+  },
+  "fonts": {
+    "display": "'Space Grotesk', sans-serif",
+    "body": "'Inter', sans-serif"
+  },
+  "visualRules": [
+    "Clean architectural glass startup office style",
+    "Sun-drenched golden-hour lighting with crisp emerald workflow accents",
+    "Clean lower third framing"
+  ],
+  "negativeRules": [
+    "No messy desks",
+    "No neon pink cyberpunk",
+    "No garbled on-screen text"
+  ],
+  "logoPath": "logo.svg",
+  "updatedAt": "2026-12-02T13:40:18.541Z"
+}

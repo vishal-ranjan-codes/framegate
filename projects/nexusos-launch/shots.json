@@ -1,0 +1,101 @@
+{
+  "projectId": "nexusos-launch",
+  "shots": [
+    {
+      "id": "shot-0",
+      "order": 0,
+      "title": "Your agentic workspace",
+      "kind": "motion_graphic",
+      "provider": "hyperframes",
+      "dependsOn": [],
+      "continuityMode": "none",
+      "targetDurationSec": 2,
+      "prompt": "NexusOS kinetic hook intro: Your agentic workspace",
+      "overlayText": "MEET NEXUSOS",
+      "templateId": "kinetic-hook",
+      "status": "inspecting",
+      "attempts": [
+        {
+          "version": 1,
+          "createdAt": "2026-12-02T13:47:19.646Z",
+          "provider": "hyperframes",
+          "modelId": "hyperframes:kinetic-hook",
+          "promptUsed": "NexusOS kinetic hook intro: Your agentic workspace",
+          "videoPath": "artifacts/shots/shot-0/v1.mp4",
+          "frames": {
+            "start": "artifacts/shots/shot-0/frames-v1/start.png",
+            "mid": "artifacts/shots/shot-0/frames-v1/mid.png",
+            "end": "artifacts/shots/shot-0/frames-v1/end.png",
+            "last": "artifacts/shots/shot-0/frames-v1/last_frame.png"
+          },
+          "l1Check": {
+            "passed": true,
+            "durationSec": 2,
+            "width": 1280,
+            "height": 720,
+            "aspectRatioOk": true,
+            "hasBlackFrames": false,
+            "errors": []
+          },
+          "costUsd": 0
+        }
+      ]
+    },
+    {
+      "id": "shot-1",
+      "order": 1,
+      "title": "Product Builders + UI Callout",
+      "kind": "hybrid_overlay",
+      "provider": "kie",
+      "modelId": "veo-3-1",
+      "dependsOn": [],
+      "continuityMode": "none",
+      "targetDurationSec": 6,
+      "prompt": "Sun-drenched modern glass tech office in golden-hour lighting where two product builders collaborate around a glowing widescreen monitor with subtle emerald workflow light trails behind them, slow steady dolly-in, clean lower third. Visual rules: Clean architectural glass startup office style; Sun-drenched golden-hour lighting with crisp emerald workflow accents; Clean lower third framing. Avoid: No messy desks; No neon pink cyberpunk; No garbled on-screen text.",
+      "overlayText": "Automating sprint triage & live deploys",
+      "templateId": "ui-callout-card",
+      "status": "generating",
+      "attempts": []
+    },
+    {
+      "id": "shot-2",
+      "order": 2,
+      "title": "Branded End CTA",
+      "kind": "motion_graphic",
+      "provider": "hyperframes",
+      "dependsOn": [],
+      "continuityMode": "none",
+      "targetDurationSec": 2.5,
+      "prompt": "NexusOS closing call-to-action card",
+      "overlayText": "NexusOS — Ship Without Friction",
+      "templateId": "cta-outro",
+      "status": "inspecting",
+      "attempts": [
+        {
+          "version": 1,
+          "createdAt": "2026-12-02T13:47:54.032Z",
+          "provider": "hyperframes",
+          "modelId": "hyperframes:cta-outro",
+          "promptUsed": "NexusOS closing call-to-action card",
+          "videoPath": "artifacts/shots/shot-2/v1.mp4",
+          "frames": {
+            "start": "artifacts/shots/shot-2/frames-v1/start.png",
+            "mid": "artifacts/shots/shot-2/frames-v1/mid.png",
+            "end": "artifacts/shots/shot-2/frames-v1/end.png",
+            "last": "artifacts/shots/shot-2/frames-v1/last_frame.png"
+          },
+          "l1Check": {
+            "passed": true,
+            "durationSec": 2.5,
+            "width": 1280,
+            "height": 720,
+            "aspectRatioOk": true,
+            "hasBlackFrames": false,
+            "errors": []
+          },
+          "costUsd": 0
+        }
+      ]
+    }
+  ]
+}
