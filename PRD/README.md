@@ -40,8 +40,8 @@ This folder is the single source of truth for implementing **FrameGate** phase b
 
 | Phase | Document | Focus | Target Window | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Phase 1** | [phase-1-core-engine-and-guardrails.md](./phase-1-core-engine-and-guardrails.md) | `hyperframes doctor`, `studio/lib/domain/` (`schemas`, `brand-tokens`, `ethics`, `ledger`), `engine/core/` (`brand`, `project`, `dag`), `tsx`-based `fg` CLI | **5:22 – 5:42 PM** (20m) | `IN_PROGRESS` |
-| **Phase 2** | [phase-2-providers-media-and-steering.md](./phase-2-providers-media-and-steering.md) | WaveSpeedAI/Kie (with `uploadAnchorFrame()`)/HyperFrames/HITL, `ffmpeg-static` L1 + `pulse-bed.mp3` `lavfi` synthesis + composer, templates, steering, Vitest evals | **5:42 – 6:02 PM** (20m) | `PENDING` |
+| **Phase 1** | [phase-1-core-engine-and-guardrails.md](./phase-1-core-engine-and-guardrails.md) | `hyperframes doctor`, `studio/lib/domain/` (`schemas`, `brand-tokens`, `ethics`, `ledger`), `engine/core/` (`brand`, `project`, `dag`), `tsx`-based `fg` CLI | **5:22 – 5:42 PM** (20m) | `DONE` |
+| **Phase 2** | [phase-2-providers-media-and-steering.md](./phase-2-providers-media-and-steering.md) | WaveSpeedAI/Kie (with `uploadAnchorFrame()`)/HyperFrames/HITL, `ffmpeg-static` L1 + `pulse-bed.mp3` `lavfi` synthesis + composer, templates, steering, Vitest evals | **5:42 – 6:02 PM** (20m) | `DONE` |
 | **Phase 3** | [phase-3-nextjs-companion-studio.md](./phase-3-nextjs-companion-studio.md) | Next.js App Router + React 19 Studio, Dual-Mode storage, `<iframe srcDoc>` Brand CSS preview, `shot-2` v1-vs-v2 Inspector, Bias Tester, `/settings` | **6:02 – 6:20 PM** (18m) | `PENDING` |
 | **Phase 4** | [phase-4-demo-brands-and-e2e-run.md](./phase-4-demo-brands-and-e2e-run.md) | Seed `HydroPulse` + `PulseLedger`, live `shot-2` v1-fail → v2-seal → `cut.mp4` run, `showcase:sync`, `pnpm test` | **6:20 – 6:40 PM** (20m) | `PENDING` |
 | **Phase 5** | [phase-5-vercel-deploy-and-submission.md](./phase-5-vercel-deploy-and-submission.md) | Vercel deploy (`studio`), 1–2 min demo video, `README.md` top links + `roadtoycmu`, incognito & registration check | **6:40 – 7:00 PM** (20m) | `PENDING` |

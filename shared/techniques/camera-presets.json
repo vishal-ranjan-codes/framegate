@@ -1,0 +1,19 @@
+{
+  "presets": [
+    {
+      "id": "hero-rim-light",
+      "name": "Dark Studio Rim Light",
+      "promptFragment": "cinematic rim lighting, shallow depth of field, 35mm anamorphic lens, crisp brand-color specular highlights"
+    },
+    {
+      "id": "macro-product-reveal",
+      "name": "Macro Product Reveal",
+      "promptFragment": "slow macro push-in, studio reflections, steady gimbal motion, zero text warping"
+    },
+    {
+      "id": "editorial-fintech-desk",
+      "name": "Editorial SaaS Workspace",
+      "promptFragment": "clean modern architectural workspace, soft key light, calm deliberate camera pan"
+    }
+  ]
+}

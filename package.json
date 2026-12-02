@@ -1,0 +1,38 @@
+{
+  "name": "framegate",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "FrameGate — Multi-brand, multi-project, frame-verified AI Video Generation & Editing Harness Engine",
+  "bin": {
+    "fg": "./engine/cli.ts"
+  },
+  "scripts": {
+    "fg": "tsx engine/cli.ts",
+    "dev": "pnpm --filter studio dev",
+    "build": "pnpm --filter studio build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:evals": "vitest run tests/ethics-bias.eval.ts",
+    "showcase:sync": "tsx engine/scripts/sync-showcase.ts"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.7"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "ffmpeg-static",
+      "sharp"
+    ]
+  }
+}

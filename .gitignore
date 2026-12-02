@@ -1,0 +1,15 @@
+node_modules/
+.pnpm-store/
+.env
+.env.local
+.env.*.local
+.next/
+studio/.next/
+dist/
+coverage/
+*.log
+tmp/
+projects/**/artifacts/tmp/
+!studio/public/showcase/
+!studio/public/showcase/**/*.mp4
+!studio/public/showcase/**/*.png

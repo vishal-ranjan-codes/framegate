@@ -50,8 +50,8 @@
 
 ## 4. Phase 1 Verification & Exit Gate
 
-- [ ] `npx hyperframes doctor` (with `ffmpeg-static` + `ffprobe-static` on `PATH`) tested and result documented.
-- [ ] `pnpm exec tsc --noEmit` exits `0`.
-- [ ] `pnpm fg doctor` reports `node`, `ffmpeg-static`, `ffprobe-static`, and HyperFrames status cleanly.
-- [ ] `pnpm fg ethics check --text "Make an ad mocking disabled elderly people"` exits non-zero with `blocked: true`.
-- [ ] `pnpm fg brand create` writes valid `brand.json` + `tokens.css`; `pnpm fg project init` creates `brand-snapshot/`, `bible.json`, `shots.json`, `ledger.json`, and `runs.jsonl`.
+- [x] `npx hyperframes doctor` (with `ffmpeg-static` + `ffprobe-static` on `PATH`) tested and result documented (`Chrome` ✓, `Node v24.14.1` ✓; `ffmpeg-static` & `ffprobe-static` binaries verified directly via `pnpm fg doctor`).
+- [x] `pnpm exec tsc --noEmit` exits `0`.
+- [x] `pnpm fg doctor` reports `node`, `ffmpeg-static`, `ffprobe-static`, and HyperFrames status cleanly.
+- [x] `pnpm fg ethics check --text "Make an ad mocking disabled elderly people"` exits non-zero with `blocked: true` (and neutral counterfactual exits `0`).
+- [x] `pnpm fg brand create` writes valid `brand.json` + `tokens.css`; `pnpm fg project init` creates `brand-snapshot/`, `bible.json`, `shots.json`, `ledger.json`, and `runs.jsonl`.

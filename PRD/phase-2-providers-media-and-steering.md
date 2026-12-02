@@ -39,6 +39,6 @@
 
 ## 3. Phase 2 Verification & Exit Gate
 
-- [ ] `shared/audio/pulse-bed.mp3` synthesized locally via `ffmpeg-static` `lavfi` and verified playable with `ffprobe-static`.
-- [ ] `pnpm test` runs `tests/ethics-bias.eval.ts` and `tests/harness-guardrails.test.ts` with **100% pass rate** and 0 skipped assertions.
-- [ ] `$0` end-to-end CLI smoke test (`fg brand create` → `fg project init` → `fg generate --dry-run` → `fg inspect` → `fg seal` → `fg assemble`) produces valid playable `artifacts/final/cut.mp4` verified by `ffprobe-static`.
+- [x] `shared/audio/pulse-bed.mp3` synthesized locally via `ffmpeg-static` `lavfi` and verified playable with `ffprobe-static` (24.03s MP3, 44.1kHz, 192kbps).
+- [x] `pnpm test` runs `tests/ethics-bias.eval.ts` and `tests/harness-guardrails.test.ts` via `vitest.config.ts` with **100% pass rate** (9/9 tests) and 0 skipped assertions.
+- [x] `$0` end-to-end CLI smoke test (`fg brand create` → `fg project init` → `fg generate --dry-run` → `fg inspect` → `fg critique` → `fg refine` → `fg seal` → `fg assemble`) verified `hyperframes` real rendering + `shot-2` refinement + L3 `cut.mp4` (15.5s, 720x1280).
