@@ -1,0 +1,19 @@
+{
+  "checkerMode": "subagent",
+  "totalScore": 23,
+  "lenses": {
+    "briefFidelity": 8,
+    "brandConsistency": 0,
+    "continuity": 0,
+    "artifactsSafeZones": 15
+  },
+  "defects": [
+    "Bright daylight park violates dark moody gym",
+    "Clear plastic bottle violates matte-black cyan LED bottle",
+    "Total subject/lighting continuity break from shot-1",
+    "Bottle enters lower-third safe zone"
+  ],
+  "promptDiff": "Lock I2V anchor from shot-1 last_frame.png + dark moody gym + bearded athlete in dark tank + opaque matte-black cyan LED bottle in upper two-thirds",
+  "reasoning": "Naive 1-line prompt produced bright daylight park with clear plastic bottle, violating negativePrompt and breaking shot-1 continuity.",
+  "scoredAt": "2026-12-02T13:00:11.592Z"
+}

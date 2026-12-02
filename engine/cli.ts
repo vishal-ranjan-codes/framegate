@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 import "dotenv/config";
+import dns from "node:dns";
+dns.setDefaultResultOrder("ipv4first");
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";

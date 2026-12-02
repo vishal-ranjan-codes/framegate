@@ -4,7 +4,7 @@
 > **Event:** Road to YC Buildathon #2 (`roadtoycmu`) · Track `03 · Video generation`  
 > **Repo:** `d:\Website\framegate` (`https://github.com/vishal-ranjan-codes/framegate.git`)  
 > **Start Commit:** `38cdab3b2b057e6b13028f145dadd60bdd562888` (`rty: start · FrameGate · 2026-12-02T10:21:26Z`)  
-> **Hard Deadline:** `2026-12-02 19:00 IST` (7:00 PM IST) — **~95-Min Sprint (Phases 1–3 by 6:20 PM, Phases 4–5 from 6:20–7:00 PM)**
+> **Hard Deadline:** `2026-12-02 19:15 IST` (7:15 PM IST) — Phases 1–3 complete; Phase 4 in progress; Phase 6 (GSAP Motion & Hybrid) + Phase 5 (Vercel Deploy & Demo Video) before 7:15 PM.
 
 ---
 
@@ -43,8 +43,9 @@ This folder is the single source of truth for implementing **FrameGate** phase b
 | **Phase 1** | [phase-1-core-engine-and-guardrails.md](./phase-1-core-engine-and-guardrails.md) | `hyperframes doctor`, `studio/lib/domain/` (`schemas`, `brand-tokens`, `ethics`, `ledger`), `engine/core/` (`brand`, `project`, `dag`), `tsx`-based `fg` CLI | **5:22 – 5:42 PM** (20m) | `DONE` |
 | **Phase 2** | [phase-2-providers-media-and-steering.md](./phase-2-providers-media-and-steering.md) | WaveSpeedAI/Kie (with `uploadAnchorFrame()`)/HyperFrames/HITL, `ffmpeg-static` L1 + `pulse-bed.mp3` `lavfi` synthesis + composer, templates, steering, Vitest evals | **5:42 – 6:02 PM** (20m) | `DONE` |
 | **Phase 3** | [phase-3-nextjs-companion-studio.md](./phase-3-nextjs-companion-studio.md) | Next.js App Router + React 19 Studio, Dual-Mode storage, `<iframe srcDoc>` Brand CSS preview, `shot-2` v1-vs-v2 Inspector, Bias Tester, `/settings` | **6:02 – 6:20 PM** (18m) | `DONE` |
-| **Phase 4** | [phase-4-demo-brands-and-e2e-run.md](./phase-4-demo-brands-and-e2e-run.md) | Seed `HydroPulse` + `PulseLedger`, live `shot-2` v1-fail → v2-seal → `cut.mp4` run, `showcase:sync`, `pnpm test` | **6:20 – 6:40 PM** (20m) | `PENDING` |
-| **Phase 5** | [phase-5-vercel-deploy-and-submission.md](./phase-5-vercel-deploy-and-submission.md) | Vercel deploy (`studio`), 1–2 min demo video, `README.md` top links + `roadtoycmu`, incognito & registration check | **6:40 – 7:00 PM** (20m) | `PENDING` |
+| **Phase 4** | [phase-4-demo-brands-and-e2e-run.md](./phase-4-demo-brands-and-e2e-run.md) | Seed `HydroPulse` + `PulseLedger`, live `shot-2` v1-fail → v2-seal → `cut.mp4` run, `showcase:sync`, `pnpm test` | **6:20 – 6:40 PM** (20m) | `DONE` |
+| **Phase 5** | [phase-5-vercel-deploy-and-submission.md](./phase-5-vercel-deploy-and-submission.md) | Vercel deploy (`studio`), 1–2 min demo video, `README.md` top links + `roadtoycmu`, incognito & registration check | **Before 7:15 PM** | `PENDING` |
+| **Phase 6** | [phase-6-hyperframes-motion-and-hybrid.md](./phase-6-hyperframes-motion-and-hybrid.md) | Seekable GSAP animations on `shared/templates/`, 3 new SaaS/hybrid templates (`kinetic-hook`, `ui-callout-card`, `metric-callout`), true `<video class="clip">` hybrid compositing & `xfade` | **~10–12m** (Pre-Demo or Post-Submit) | `PENDING` |
 
 ---
 
@@ -57,4 +58,4 @@ This folder is the single source of truth for implementing **FrameGate** phase b
 - [ ] Human spend confirmation enforced before any paid API call
 - [ ] `.env.example` committed; zero secrets in repo
 - [ ] `.gitignore` allows `!studio/public/showcase/**/*.mp4` for Vercel deployment
-- [ ] Live Vercel link + public Google Drive Demo Video (*Anyone with the link: Viewer*) at top of `README.md` before **7:00 PM IST**
+- [ ] Live Vercel link + public Google Drive Demo Video (*Anyone with the link: Viewer*) at top of `README.md` before **7:15 PM IST**

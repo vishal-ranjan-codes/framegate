@@ -1,4 +1,6 @@
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
+import path from "node:path";
 
 /**
  * Uploads a local `last_frame.png` anchor image to the target provider's media
@@ -85,10 +87,31 @@ export async function uploadAnchorFrame(
 }
 
 export async function downloadFileToLocal(url: string, outPath: string): Promise<void> {
-  const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error(`Failed downloading output clip (${res.status}) from ${url}`);
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  let lastErr: unknown;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+      if (!res.ok) {
+        throw new Error(`Failed downloading output clip (${res.status}) from ${url}`);
+      }
+      const bytes = Buffer.from(await res.arrayBuffer());
+      fs.writeFileSync(outPath, bytes);
+      return;
+    } catch (err) {
+      lastErr = err;
+      if (attempt < 2) {
+        await new Promise((r) => setTimeout(r, 1000));
+      }
+    }
   }
-  const bytes = Buffer.from(await res.arrayBuffer());
-  fs.writeFileSync(outPath, bytes);
+  const curl = spawnSync(
+    process.platform === "win32" ? "curl.exe" : "curl",
+    ["-fL", "--max-time", "60", "-o", outPath, url],
+    { encoding: "utf8" },
+  );
+  if (curl.status === 0 && fs.existsSync(outPath) && fs.statSync(outPath).size > 0) {
+    return;
+  }
+  throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
 }

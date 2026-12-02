@@ -1,0 +1,16 @@
+{
+  "checkerMode": "subagent",
+  "totalScore": 94,
+  "lenses": {
+    "briefFidelity": 26,
+    "brandConsistency": 28,
+    "continuity": 20,
+    "artifactsSafeZones": 20
+  },
+  "defects": [
+    "Brand name repeated in CTA",
+    "Static keyframes"
+  ],
+  "reasoning": "Clean centered emerald Book Demo CTA card on dark slate backdrop.",
+  "scoredAt": "2026-12-02T12:38:47.116Z"
+}

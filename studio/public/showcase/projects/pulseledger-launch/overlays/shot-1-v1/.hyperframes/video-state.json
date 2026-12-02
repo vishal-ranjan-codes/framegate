@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "historyId": "7f232950-1809-4dce-8db5-336d6a67cf6e",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "index.html": {
+      "hash": "583ca57e2823e4398e85bb05e72d3810e741eb32b13947d032fff89cb731ecb9",
+      "content": "C:\\Users\\vranj\\.cache\\hyperframes\\history\\7f232950-1809-4dce-8db5-336d6a67cf6e\\blobs\\58\\583ca57e2823e4398e85bb05e72d3810e741eb32b13947d032fff89cb731ecb9"
+    },
+    "tokens.css": {
+      "hash": "dd0fae4bfa53de70b3f719a634977945c3700a8013b3c79e52a2e887d06cfa4a",
+      "content": "C:\\Users\\vranj\\.cache\\hyperframes\\history\\7f232950-1809-4dce-8db5-336d6a67cf6e\\blobs\\dd\\dd0fae4bfa53de70b3f719a634977945c3700a8013b3c79e52a2e887d06cfa4a"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "c954c8e8-9f7e-4794-8a77-feeba29e35e4",
+      "completedAt": 1796214943848,
+      "output": "D:\\Website\\framegate\\projects\\pulseledger-launch\\artifacts\\shots\\shot-1\\v1.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

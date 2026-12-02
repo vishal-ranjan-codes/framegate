@@ -152,10 +152,15 @@ export async function submitAndPollKieTask(opts: {
   const deadline = Date.now() + (opts.timeoutMs ?? 240_000);
   while (Date.now() < deadline) {
     await sleep(4500);
-    const pollRes = await fetch(
-      `https://api.kie.ai/api/v1/jobs/recordInfo?taskId=${encodeURIComponent(taskId)}`,
-      { headers: { Authorization: `Bearer ${opts.apiKey}` } },
-    );
+    let pollRes: Response;
+    try {
+      pollRes = await fetch(
+        `https://api.kie.ai/api/v1/jobs/recordInfo?taskId=${encodeURIComponent(taskId)}`,
+        { headers: { Authorization: `Bearer ${opts.apiKey}` } },
+      );
+    } catch {
+      continue;
+    }
     if (!pollRes.ok) continue;
 
     const pollJson = (await pollRes.json()) as {

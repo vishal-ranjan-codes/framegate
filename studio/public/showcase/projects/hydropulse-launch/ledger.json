@@ -1,0 +1,81 @@
+{
+  "maxBudgetUsd": 1.5,
+  "spentUsd": 0.66,
+  "creditsSavedEstimateUsd": 0.15,
+  "approvedSpendIds": [],
+  "entries": [
+    {
+      "id": "shot-0-v1",
+      "timestamp": "2026-12-02T12:36:50.248Z",
+      "shotId": "shot-0",
+      "version": 1,
+      "provider": "hyperframes",
+      "modelId": "hyperframes:intro-card",
+      "costUsd": 0,
+      "dryRun": false,
+      "note": "Rendered locally via HyperFrames ($0)"
+    },
+    {
+      "id": "shot-3-v1",
+      "timestamp": "2026-12-02T12:37:22.936Z",
+      "shotId": "shot-3",
+      "version": 1,
+      "provider": "hyperframes",
+      "modelId": "hyperframes:cta-outro",
+      "costUsd": 0,
+      "dryRun": false,
+      "note": "Rendered locally via HyperFrames ($0)"
+    },
+    {
+      "id": "shot-1-v1",
+      "timestamp": "2026-12-02T12:55:47.371Z",
+      "shotId": "shot-1",
+      "version": 1,
+      "provider": "kie",
+      "modelId": "veo-3-1",
+      "costUsd": 0.15,
+      "dryRun": false,
+      "note": "Recovered completed Kie.ai task fb35322a8cd1261e840af82c3b438452"
+    },
+    {
+      "id": "shot-1-v2",
+      "timestamp": "2026-12-02T12:57:31.055Z",
+      "shotId": "shot-1",
+      "version": 2,
+      "provider": "kie",
+      "modelId": "veo-3-1",
+      "costUsd": 0.15,
+      "dryRun": false
+    },
+    {
+      "id": "shot-2-v1",
+      "timestamp": "2026-12-02T12:59:24.020Z",
+      "shotId": "shot-2",
+      "version": 1,
+      "provider": "kie",
+      "modelId": "veo-3-1",
+      "costUsd": 0.15,
+      "dryRun": false
+    },
+    {
+      "id": "shot-2-v2",
+      "timestamp": "2026-12-02T13:04:06.068Z",
+      "shotId": "shot-2",
+      "version": 2,
+      "provider": "kie",
+      "modelId": "veo-3-1",
+      "costUsd": 0.15,
+      "dryRun": false
+    },
+    {
+      "id": "audio-suno",
+      "timestamp": "2026-12-02T13:05:03.727Z",
+      "shotId": "audio-suno",
+      "version": 1,
+      "provider": "kie",
+      "modelId": "ai-music-api/generate",
+      "costUsd": 0.06,
+      "dryRun": false
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "defaultProvider": "kie",
+  "providers": {
+    "kie": {
+      "id": "kie",
+      "name": "Kie.ai (Primary Video + Suno Music + ElevenLabs TTS)",
+      "mode": "rest_api",
+      "enabledByDefault": true,
+      "envKey": "KIE_API_KEY",
+      "baseUrl": "https://api.kie.ai/api/v1",
+      "defaultT2vModel": "veo-3-1",
+      "defaultI2vModel": "veo-3-1",
+      "estimatedCostPerClipUsd": 0.15,
+      "supportsI2v": true,
+      "audioModels": {
+        "music": "ai-music-api/generate",
+        "tts": "elevenlabs/text-to-speech-v4-turbo"
+      }
+    },
+    "wavespeed": {
+      "id": "wavespeed",
+      "name": "WaveSpeedAI (REST API v3 Fallback)",
+      "mode": "rest_api",
+      "enabledByDefault": true,
+      "envKey": "WAVESPEED_API_KEY",
+      "baseUrl": "https://api.wavespeed.ai/api/v3",
+      "defaultT2vModel": "alibaba/wan-2.1/t2v-720p",
+      "defaultI2vModel": "alibaba/wan-2.1/i2v-720p",
+      "estimatedCostPerSecUsd": 0.05,
+      "supportsI2v": true
+    },
+    "hyperframes": {
+      "id": "hyperframes",
+      "name": "HyperFrames (Local Code-to-Video)",
+      "mode": "code_to_video",
+      "enabledByDefault": true,
+      "estimatedCostPerSecUsd": 0.0,
+      "supportsI2v": false
+    },
+    "hitl": {
+      "id": "hitl",
+      "name": "HITL Web Bridge (Google Flow / Higgsfield / OpenArt)",
+      "mode": "hitl_bridge",
+      "enabledByDefault": true,
+      "estimatedCostPerSecUsd": 0.0,
+      "supportsI2v": true
+    }
+  }
+}

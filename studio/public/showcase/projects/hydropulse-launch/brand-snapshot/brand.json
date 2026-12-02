@@ -1,0 +1,29 @@
+{
+  "id": "hydropulse",
+  "name": "HydroPulse",
+  "tagline": "HYDRATE SMARTER",
+  "palette": {
+    "primary": "#00E5FF",
+    "secondary": "#0F172A",
+    "bg": "#090D16",
+    "surface": "#111827",
+    "text": "#F8FAFC",
+    "accent": "#38BDF8"
+  },
+  "fonts": {
+    "display": "'Space Grotesk', sans-serif",
+    "body": "'Inter', sans-serif"
+  },
+  "visualRules": [
+    "Dark moody gym interior",
+    "Matte-black bottle with glowing cyan LED hydration ring",
+    "High-contrast rim lighting"
+  ],
+  "negativeRules": [
+    "Never bright daylight",
+    "Never clear or transparent plastic bottle",
+    "Never cluttered pastel backgrounds"
+  ],
+  "logoPath": "logo.svg",
+  "updatedAt": "2026-12-02T12:34:08.778Z"
+}

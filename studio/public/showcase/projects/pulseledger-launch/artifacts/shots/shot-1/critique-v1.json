@@ -1,0 +1,17 @@
+{
+  "checkerMode": "subagent",
+  "totalScore": 78,
+  "lenses": {
+    "briefFidelity": 21,
+    "brandConsistency": 27,
+    "continuity": 20,
+    "artifactsSafeZones": 10
+  },
+  "defects": [
+    "Lower-third positioned in bottom safe zone",
+    "Upper 85% empty void for standalone card"
+  ],
+  "promptDiff": "Switch standalone metric shot from bottom lower-third template to centered intro-card layout",
+  "reasoning": "Lower-third overlay template leaves 85% empty space when rendered standalone and sits in bottom safe zone.",
+  "scoredAt": "2026-12-02T12:38:48.732Z"
+}

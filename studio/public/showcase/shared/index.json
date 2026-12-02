@@ -1,0 +1,29 @@
+{
+  "templates": [
+    {
+      "id": "intro-card",
+      "title": "Branded Intro Card",
+      "path": "templates/intro-card/index.html",
+      "promotedAt": "2026-12-02T12:00:00.000Z"
+    },
+    {
+      "id": "lower-third",
+      "title": "Lower-Third Callout",
+      "path": "templates/lower-third/index.html",
+      "promotedAt": "2026-12-02T12:00:00.000Z"
+    },
+    {
+      "id": "cta-outro",
+      "title": "Branded End CTA",
+      "path": "templates/cta-outro/index.html",
+      "promotedAt": "2026-12-02T12:00:00.000Z"
+    }
+  ],
+  "audio": [
+    {
+      "id": "pulse-bed",
+      "title": "Pulse Ambient Bed (FFmpeg lavfi Original)",
+      "path": "audio/pulse-bed.mp3"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 > **Goal:** Ship a verified public **Vercel** live URL (`Root Directory: studio`), record & upload a **1–2 minute end-to-end demo video**, finalize `README.md` with all `RTY-BRIEF.md` required sections, push to GitHub, and verify every link in a logged-out/incognito browser before **7:00 PM IST**.  
 > **Depends On:** Phase 4, `OQ-E [LOCKED]`, `OQ-F [LOCKED]`  
-> **Target Window:** **6:40 – 7:00 PM IST** (~20 minutes)
+> **Target Window:** **Before 7:15 PM IST** (~15–20 minutes)
 
 ---
 

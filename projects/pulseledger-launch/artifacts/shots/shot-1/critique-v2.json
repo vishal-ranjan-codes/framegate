@@ -1,0 +1,17 @@
+{
+  "checkerMode": "subagent",
+  "totalScore": 88,
+  "lenses": {
+    "briefFidelity": 24,
+    "brandConsistency": 26,
+    "continuity": 20,
+    "artifactsSafeZones": 18
+  },
+  "defects": [
+    "Orphaned separator dot glyph",
+    "Static keyframes"
+  ],
+  "promptDiff": "Switched to centered intro-card template",
+  "reasoning": "Centered metric card resolves safe-zone violation and improves framing (78 -> 88).",
+  "scoredAt": "2026-12-02T12:39:59.674Z"
+}

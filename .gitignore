@@ -8,6 +8,7 @@ studio/.next/
 dist/
 coverage/
 *.log
+*.tsbuildinfo
 tmp/
 projects/**/artifacts/tmp/
 !studio/public/showcase/

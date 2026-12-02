@@ -1,0 +1,16 @@
+{
+  "checkerMode": "subagent",
+  "totalScore": 92,
+  "lenses": {
+    "briefFidelity": 28,
+    "brandConsistency": 29,
+    "continuity": 18,
+    "artifactsSafeZones": 17
+  },
+  "defects": [
+    "Inherited faint text on bottle base in start.png",
+    "Minor specular pinching on LED ring in end.png"
+  ],
+  "reasoning": "Seamless i2v_last_frame continuity from shot-1; dark moody gym, opaque matte-black bottle with cyan LED ring, and unobstructed lower-third safe zone (23 -> 92).",
+  "scoredAt": "2026-12-02T13:05:14.477Z"
+}

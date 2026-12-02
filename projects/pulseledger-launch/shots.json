@@ -1,0 +1,218 @@
+{
+  "projectId": "pulseledger-launch",
+  "shots": [
+    {
+      "id": "shot-0",
+      "order": 0,
+      "title": "Branded Intro Card",
+      "kind": "motion_graphic",
+      "provider": "hyperframes",
+      "dependsOn": [],
+      "continuityMode": "none",
+      "targetDurationSec": 2.5,
+      "prompt": "PulseLedger intro card: REAL-TIME TREASURY CLARITY",
+      "overlayText": "REAL-TIME TREASURY CLARITY",
+      "templateId": "intro-card",
+      "status": "sealed",
+      "attempts": [
+        {
+          "version": 1,
+          "createdAt": "2026-12-02T12:35:09.333Z",
+          "provider": "hyperframes",
+          "modelId": "hyperframes:intro-card",
+          "promptUsed": "PulseLedger intro card: REAL-TIME TREASURY CLARITY",
+          "videoPath": "artifacts/shots/shot-0/v1.mp4",
+          "frames": {
+            "start": "artifacts/shots/shot-0/frames-v1/start.png",
+            "mid": "artifacts/shots/shot-0/frames-v1/mid.png",
+            "end": "artifacts/shots/shot-0/frames-v1/end.png",
+            "last": "artifacts/shots/shot-0/frames-v1/last_frame.png"
+          },
+          "l1Check": {
+            "passed": true,
+            "durationSec": 2.5,
+            "width": 720,
+            "height": 1280,
+            "aspectRatioOk": true,
+            "hasBlackFrames": false,
+            "errors": []
+          },
+          "l4Critique": {
+            "checkerMode": "subagent",
+            "totalScore": 92,
+            "lenses": {
+              "briefFidelity": 25,
+              "brandConsistency": 27,
+              "continuity": 20,
+              "artifactsSafeZones": 20
+            },
+            "defects": [
+              "Subtitle renders shot label",
+              "Static keyframes"
+            ],
+            "reasoning": "Clean 9:16 slate-and-emerald intro card, zero negativePrompt violations.",
+            "scoredAt": "2026-12-02T12:38:45.525Z"
+          },
+          "costUsd": 0
+        }
+      ],
+      "sealedVersion": 1
+    },
+    {
+      "id": "shot-1",
+      "order": 1,
+      "title": "Emerald Metric Callout Card",
+      "kind": "motion_graphic",
+      "provider": "hyperframes",
+      "dependsOn": [],
+      "continuityMode": "none",
+      "targetDurationSec": 3,
+      "prompt": "PulseLedger centered metric highlight: +42% Cashflow Visibility",
+      "overlayText": "+42% Cashflow Visibility · AI Treasury",
+      "templateId": "intro-card",
+      "status": "sealed",
+      "attempts": [
+        {
+          "version": 1,
+          "createdAt": "2026-12-02T12:35:44.077Z",
+          "provider": "hyperframes",
+          "modelId": "hyperframes:lower-third",
+          "promptUsed": "PulseLedger metric callout card: +42% Cashflow Visibility",
+          "videoPath": "artifacts/shots/shot-1/v1.mp4",
+          "frames": {
+            "start": "artifacts/shots/shot-1/frames-v1/start.png",
+            "mid": "artifacts/shots/shot-1/frames-v1/mid.png",
+            "end": "artifacts/shots/shot-1/frames-v1/end.png",
+            "last": "artifacts/shots/shot-1/frames-v1/last_frame.png"
+          },
+          "l1Check": {
+            "passed": true,
+            "durationSec": 3,
+            "width": 720,
+            "height": 1280,
+            "aspectRatioOk": true,
+            "hasBlackFrames": false,
+            "errors": []
+          },
+          "l4Critique": {
+            "checkerMode": "subagent",
+            "totalScore": 78,
+            "lenses": {
+              "briefFidelity": 21,
+              "brandConsistency": 27,
+              "continuity": 20,
+              "artifactsSafeZones": 10
+            },
+            "defects": [
+              "Lower-third positioned in bottom safe zone",
+              "Upper 85% empty void for standalone card"
+            ],
+            "promptDiff": "Use centered card template (intro-card) instead of bottom-aligned lower-third",
+            "reasoning": "Lower-third overlay template leaves 85% empty space when rendered standalone and sits in bottom safe zone.",
+            "scoredAt": "2026-12-02T12:38:48.732Z"
+          },
+          "costUsd": 0
+        },
+        {
+          "version": 2,
+          "createdAt": "2026-12-02T12:39:23.538Z",
+          "provider": "hyperframes",
+          "modelId": "hyperframes:intro-card",
+          "promptUsed": "PulseLedger centered metric highlight: +42% Cashflow Visibility",
+          "videoPath": "artifacts/shots/shot-1/v2.mp4",
+          "frames": {
+            "start": "artifacts/shots/shot-1/frames-v2/start.png",
+            "mid": "artifacts/shots/shot-1/frames-v2/mid.png",
+            "end": "artifacts/shots/shot-1/frames-v2/end.png",
+            "last": "artifacts/shots/shot-1/frames-v2/last_frame.png"
+          },
+          "l1Check": {
+            "passed": true,
+            "durationSec": 3,
+            "width": 720,
+            "height": 1280,
+            "aspectRatioOk": true,
+            "hasBlackFrames": false,
+            "errors": []
+          },
+          "l4Critique": {
+            "checkerMode": "subagent",
+            "totalScore": 88,
+            "lenses": {
+              "briefFidelity": 24,
+              "brandConsistency": 26,
+              "continuity": 20,
+              "artifactsSafeZones": 18
+            },
+            "defects": [
+              "Orphaned separator dot glyph",
+              "Static keyframes"
+            ],
+            "promptDiff": "Switched to centered intro-card template",
+            "reasoning": "Centered metric card resolves safe-zone violation and improves framing (78 -> 88).",
+            "scoredAt": "2026-12-02T12:39:59.674Z"
+          },
+          "costUsd": 0
+        }
+      ],
+      "sealedVersion": 2
+    },
+    {
+      "id": "shot-2",
+      "order": 2,
+      "title": "Branded End CTA",
+      "kind": "motion_graphic",
+      "provider": "hyperframes",
+      "dependsOn": [],
+      "continuityMode": "none",
+      "targetDurationSec": 3,
+      "prompt": "PulseLedger closing call-to-action card",
+      "overlayText": "PulseLedger — Book Demo",
+      "templateId": "cta-outro",
+      "status": "sealed",
+      "attempts": [
+        {
+          "version": 1,
+          "createdAt": "2026-12-02T12:36:19.031Z",
+          "provider": "hyperframes",
+          "modelId": "hyperframes:cta-outro",
+          "promptUsed": "PulseLedger closing call-to-action card",
+          "videoPath": "artifacts/shots/shot-2/v1.mp4",
+          "frames": {
+            "start": "artifacts/shots/shot-2/frames-v1/start.png",
+            "mid": "artifacts/shots/shot-2/frames-v1/mid.png",
+            "end": "artifacts/shots/shot-2/frames-v1/end.png",
+            "last": "artifacts/shots/shot-2/frames-v1/last_frame.png"
+          },
+          "l1Check": {
+            "passed": true,
+            "durationSec": 3,
+            "width": 720,
+            "height": 1280,
+            "aspectRatioOk": true,
+            "hasBlackFrames": false,
+            "errors": []
+          },
+          "l4Critique": {
+            "checkerMode": "subagent",
+            "totalScore": 94,
+            "lenses": {
+              "briefFidelity": 26,
+              "brandConsistency": 28,
+              "continuity": 20,
+              "artifactsSafeZones": 20
+            },
+            "defects": [
+              "Brand name repeated in CTA",
+              "Static keyframes"
+            ],
+            "reasoning": "Clean centered emerald Book Demo CTA card on dark slate backdrop.",
+            "scoredAt": "2026-12-02T12:38:47.116Z"
+          },
+          "costUsd": 0
+        }
+      ],
+      "sealedVersion": 1
+    }
+  ]
+}

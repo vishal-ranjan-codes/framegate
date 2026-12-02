@@ -39,6 +39,6 @@
 
 ## 3. Showcase Sync & Verification Gate
 
-- [ ] Run `pnpm showcase:sync` to copy `brands/`, `shared/templates/`, `projects/hydropulse-launch/` (JSONs, PNG frames, `v1.mp4`, `v2.mp4`, `cut.mp4`), and `projects/pulseledger-launch/` into `studio/public/showcase/`.
-- [ ] Verify `hydropulse-launch/artifacts/final/cut.mp4` plays cleanly via `ffprobe-static` (video + audio streams, expected duration).
-- [ ] Run `pnpm test` (`tests/ethics-bias.eval.ts` + `tests/harness-guardrails.test.ts`) and `pnpm --filter studio build` — all green.
+- [x] Run `pnpm showcase:sync` to copy `brands/`, `shared/templates/`, `projects/hydropulse-launch/` (JSONs, PNG frames, `v1.mp4`, `v2.mp4`, `cut.mp4`), and `projects/pulseledger-launch/` into `studio/public/showcase/`.
+- [x] Verify `hydropulse-launch/artifacts/final/cut.mp4` plays cleanly via `ffprobe-static` (video + audio streams, expected duration).
+- [x] Run `pnpm test` (`tests/ethics-bias.eval.ts` + `tests/harness-guardrails.test.ts`) and `pnpm --filter studio build` — all green.

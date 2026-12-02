@@ -1,0 +1,16 @@
+{
+  "checkerMode": "subagent",
+  "totalScore": 92,
+  "lenses": {
+    "briefFidelity": 25,
+    "brandConsistency": 27,
+    "continuity": 20,
+    "artifactsSafeZones": 20
+  },
+  "defects": [
+    "Subtitle renders shot label",
+    "Static keyframes"
+  ],
+  "reasoning": "Clean 9:16 slate-and-emerald intro card, zero negativePrompt violations.",
+  "scoredAt": "2026-12-02T12:38:45.525Z"
+}

@@ -1,0 +1,16 @@
+{
+  "checkerMode": "subagent",
+  "totalScore": 92,
+  "lenses": {
+    "briefFidelity": 26,
+    "brandConsistency": 26,
+    "continuity": 20,
+    "artifactsSafeZones": 20
+  },
+  "defects": [
+    "Brand name repeated in headline and CTA",
+    "Static keyframes"
+  ],
+  "reasoning": "Centered 9:16 CTA card with cyan Pre-Order button, clean safe zones and zero negativePrompt violations.",
+  "scoredAt": "2026-12-02T12:38:43.766Z"
+}

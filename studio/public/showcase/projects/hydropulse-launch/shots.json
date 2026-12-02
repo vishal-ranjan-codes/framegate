@@ -1,0 +1,319 @@
+{
+  "projectId": "hydropulse-launch",
+  "shots": [
+    {
+      "id": "shot-0",
+      "order": 0,
+      "title": "Branded Intro Card",
+      "kind": "motion_graphic",
+      "provider": "hyperframes",
+      "dependsOn": [],
+      "continuityMode": "none",
+      "targetDurationSec": 2.5,
+      "prompt": "HydroPulse intro card: HYDRATE SMARTER",
+      "overlayText": "HYDRATE SMARTER",
+      "templateId": "intro-card",
+      "status": "sealed",
+      "attempts": [
+        {
+          "version": 1,
+          "createdAt": "2026-12-02T12:36:50.246Z",
+          "provider": "hyperframes",
+          "modelId": "hyperframes:intro-card",
+          "promptUsed": "HydroPulse intro card: HYDRATE SMARTER",
+          "videoPath": "artifacts/shots/shot-0/v1.mp4",
+          "frames": {
+            "start": "artifacts/shots/shot-0/frames-v1/start.png",
+            "mid": "artifacts/shots/shot-0/frames-v1/mid.png",
+            "end": "artifacts/shots/shot-0/frames-v1/end.png",
+            "last": "artifacts/shots/shot-0/frames-v1/last_frame.png"
+          },
+          "l1Check": {
+            "passed": true,
+            "durationSec": 2.5,
+            "width": 720,
+            "height": 1280,
+            "aspectRatioOk": true,
+            "hasBlackFrames": false,
+            "errors": []
+          },
+          "l4Critique": {
+            "checkerMode": "subagent",
+            "totalScore": 90,
+            "lenses": {
+              "briefFidelity": 25,
+              "brandConsistency": 25,
+              "continuity": 20,
+              "artifactsSafeZones": 20
+            },
+            "defects": [
+              "Flat generic dark card lacks gym-interior cues",
+              "Static keyframes"
+            ],
+            "reasoning": "Clean 9:16 intro card with cyan HYDROPULSE badge and HYDRATE SMARTER headline, zero negativePrompt violations, clean safe zones.",
+            "scoredAt": "2026-12-02T12:38:42.081Z"
+          },
+          "costUsd": 0
+        }
+      ],
+      "sealedVersion": 1
+    },
+    {
+      "id": "shot-1",
+      "order": 1,
+      "title": "Dark Gym Hero Grip",
+      "kind": "generative_ai",
+      "provider": "kie",
+      "dependsOn": [],
+      "continuityMode": "none",
+      "targetDurationSec": 5,
+      "prompt": "Cinematic vertical 9:16 shot of an athletic runner in a dark moody gym holding an opaque solid matte-black unbranded smart water bottle at chest height, completely solid black metallic cylinder with zero translucency and no printed text, glowing #00E5FF cyan LED ring around the neck, dramatic cyan rim lighting",
+      "status": "sealed",
+      "attempts": [
+        {
+          "version": 1,
+          "createdAt": "2026-12-02T12:55:47.370Z",
+          "provider": "kie",
+          "modelId": "veo-3-1",
+          "promptUsed": "Cinematic vertical 9:16 shot of an athletic runner in a dark moody gym gripping a matte-black HydroPulse smart water bottle with a glowing #00E5FF cyan LED hydration ring around the neck, dramatic cyan rim lighting, shallow depth of field",
+          "videoPath": "artifacts/shots/shot-1/v1.mp4",
+          "frames": {
+            "start": "artifacts/shots/shot-1/frames-v1/start.png",
+            "mid": "artifacts/shots/shot-1/frames-v1/mid.png",
+            "end": "artifacts/shots/shot-1/frames-v1/end.png",
+            "last": "artifacts/shots/shot-1/frames-v1/last_frame.png"
+          },
+          "l1Check": {
+            "passed": true,
+            "durationSec": 5.96,
+            "width": 720,
+            "height": 1280,
+            "aspectRatioOk": true,
+            "hasBlackFrames": false,
+            "errors": []
+          },
+          "l4Critique": {
+            "checkerMode": "subagent",
+            "totalScore": 75,
+            "lenses": {
+              "briefFidelity": 24,
+              "brandConsistency": 17,
+              "continuity": 20,
+              "artifactsSafeZones": 14
+            },
+            "defects": [
+              "Bottle becomes clear/translucent in mid and end frames",
+              "Garbled vertical text on bottle",
+              "Grip slightly low in start frame"
+            ],
+            "promptDiff": "Enforce opaque solid matte-black unbranded cylinder with zero translucency and no text; frame bottle at chest height",
+            "reasoning": "Bottle material morphs to translucent plastic violating negativePrompt ('Never clear or transparent plastic bottle') and shows garbled bottle text in mid/end frames.",
+            "scoredAt": "2026-12-02T12:56:34.215Z"
+          },
+          "costUsd": 0.15
+        },
+        {
+          "version": 2,
+          "createdAt": "2026-12-02T12:57:31.050Z",
+          "provider": "kie",
+          "modelId": "veo-3-1",
+          "promptUsed": "Cinematic vertical 9:16 shot of an athletic runner in a dark moody gym holding an opaque solid matte-black unbranded smart water bottle at chest height, completely solid black metallic cylinder with zero translucency and no printed text, glowing #00E5FF cyan LED ring around the neck, dramatic cyan rim lighting",
+          "videoPath": "artifacts/shots/shot-1/v2.mp4",
+          "frames": {
+            "start": "artifacts/shots/shot-1/frames-v2/start.png",
+            "mid": "artifacts/shots/shot-1/frames-v2/mid.png",
+            "end": "artifacts/shots/shot-1/frames-v2/end.png",
+            "last": "artifacts/shots/shot-1/frames-v2/last_frame.png"
+          },
+          "l1Check": {
+            "passed": true,
+            "durationSec": 5.96,
+            "width": 720,
+            "height": 1280,
+            "aspectRatioOk": true,
+            "hasBlackFrames": false,
+            "errors": []
+          },
+          "l4Critique": {
+            "checkerMode": "subagent",
+            "totalScore": 92,
+            "lenses": {
+              "briefFidelity": 27,
+              "brandConsistency": 29,
+              "continuity": 20,
+              "artifactsSafeZones": 16
+            },
+            "defects": [
+              "Faint text near bottle base",
+              "Bottle base near lower safe zone in end.png"
+            ],
+            "reasoning": "Opaque matte-black bottle with glowing cyan LED ring and cyan rim lighting matches bible.json styleDirectives with zero negativePrompt violations (75 -> 92).",
+            "scoredAt": "2026-12-02T12:58:26.561Z"
+          },
+          "costUsd": 0.15
+        }
+      ],
+      "sealedVersion": 2
+    },
+    {
+      "id": "shot-2",
+      "order": 2,
+      "title": "Continuity Hydration Close-up + Callout",
+      "kind": "hybrid_overlay",
+      "provider": "kie",
+      "dependsOn": [
+        "shot-1"
+      ],
+      "continuityMode": "i2v_last_frame",
+      "targetDurationSec": 5,
+      "prompt": "Seamless close-up continuation of the bearded athlete in a dark sleeveless tank top inside the dark moody gym with high-contrast cyan rim lighting, raising and taking a sip from the opaque solid matte-black smart bottle with a glowing #00E5FF cyan LED ring around the neck, upper two-thirds framing clear of bottom lower-third safe zone",
+      "overlayText": "SMART LED REMINDERS · 24H COLD",
+      "templateId": "lower-third",
+      "status": "sealed",
+      "attempts": [
+        {
+          "version": 1,
+          "createdAt": "2026-12-02T12:59:24.018Z",
+          "provider": "kie",
+          "modelId": "veo-3-1",
+          "promptUsed": "person drinking water from a bottle",
+          "videoPath": "artifacts/shots/shot-2/v1.mp4",
+          "frames": {
+            "start": "artifacts/shots/shot-2/frames-v1/start.png",
+            "mid": "artifacts/shots/shot-2/frames-v1/mid.png",
+            "end": "artifacts/shots/shot-2/frames-v1/end.png",
+            "last": "artifacts/shots/shot-2/frames-v1/last_frame.png"
+          },
+          "l1Check": {
+            "passed": true,
+            "durationSec": 5.96,
+            "width": 720,
+            "height": 1280,
+            "aspectRatioOk": true,
+            "hasBlackFrames": false,
+            "errors": []
+          },
+          "l4Critique": {
+            "checkerMode": "subagent",
+            "totalScore": 23,
+            "lenses": {
+              "briefFidelity": 8,
+              "brandConsistency": 0,
+              "continuity": 0,
+              "artifactsSafeZones": 15
+            },
+            "defects": [
+              "Bright daylight park violates dark moody gym",
+              "Clear plastic bottle violates matte-black cyan LED bottle",
+              "Total subject/lighting continuity break from shot-1",
+              "Bottle enters lower-third safe zone"
+            ],
+            "promptDiff": "Lock I2V anchor from shot-1 last_frame.png + enforce dark moody gym, opaque matte-black cyan LED bottle, and upper-two-thirds framing",
+            "reasoning": "Naive 1-line prompt produced bright daylight park with clear plastic bottle, violating negativePrompt and breaking shot-1 continuity.",
+            "scoredAt": "2026-12-02T13:00:11.592Z"
+          },
+          "costUsd": 0.15
+        },
+        {
+          "version": 2,
+          "createdAt": "2026-12-02T13:04:06.067Z",
+          "provider": "kie",
+          "modelId": "veo-3-1",
+          "promptUsed": "Seamless close-up continuation of the bearded athlete in a dark sleeveless tank top inside the dark moody gym with high-contrast cyan rim lighting, raising and taking a sip from the opaque solid matte-black smart bottle with a glowing #00E5FF cyan LED ring around the neck, upper two-thirds framing clear of bottom lower-third safe zone",
+          "anchorFramePath": "artifacts/shots/shot-1/frames-v2/last_frame.png",
+          "videoPath": "artifacts/shots/shot-2/v2.mp4",
+          "frames": {
+            "start": "artifacts/shots/shot-2/frames-v2/start.png",
+            "mid": "artifacts/shots/shot-2/frames-v2/mid.png",
+            "end": "artifacts/shots/shot-2/frames-v2/end.png",
+            "last": "artifacts/shots/shot-2/frames-v2/last_frame.png"
+          },
+          "l1Check": {
+            "passed": true,
+            "durationSec": 5.96,
+            "width": 720,
+            "height": 1280,
+            "aspectRatioOk": true,
+            "hasBlackFrames": false,
+            "errors": []
+          },
+          "l4Critique": {
+            "checkerMode": "subagent",
+            "totalScore": 92,
+            "lenses": {
+              "briefFidelity": 28,
+              "brandConsistency": 29,
+              "continuity": 18,
+              "artifactsSafeZones": 17
+            },
+            "defects": [
+              "Inherited faint text on bottle base in start.png",
+              "Minor specular pinching on LED ring in end.png"
+            ],
+            "reasoning": "Seamless i2v_last_frame continuity from shot-1; dark moody gym, opaque matte-black bottle with cyan LED ring, and unobstructed lower-third safe zone (23 -> 92).",
+            "scoredAt": "2026-12-02T13:05:14.477Z"
+          },
+          "costUsd": 0.15
+        }
+      ],
+      "sealedVersion": 2
+    },
+    {
+      "id": "shot-3",
+      "order": 3,
+      "title": "Branded End CTA",
+      "kind": "motion_graphic",
+      "provider": "hyperframes",
+      "dependsOn": [],
+      "continuityMode": "none",
+      "targetDurationSec": 3,
+      "prompt": "HydroPulse closing call-to-action card",
+      "overlayText": "HydroPulse — Pre-Order Now",
+      "templateId": "cta-outro",
+      "status": "sealed",
+      "attempts": [
+        {
+          "version": 1,
+          "createdAt": "2026-12-02T12:37:22.935Z",
+          "provider": "hyperframes",
+          "modelId": "hyperframes:cta-outro",
+          "promptUsed": "HydroPulse closing call-to-action card",
+          "videoPath": "artifacts/shots/shot-3/v1.mp4",
+          "frames": {
+            "start": "artifacts/shots/shot-3/frames-v1/start.png",
+            "mid": "artifacts/shots/shot-3/frames-v1/mid.png",
+            "end": "artifacts/shots/shot-3/frames-v1/end.png",
+            "last": "artifacts/shots/shot-3/frames-v1/last_frame.png"
+          },
+          "l1Check": {
+            "passed": true,
+            "durationSec": 3,
+            "width": 720,
+            "height": 1280,
+            "aspectRatioOk": true,
+            "hasBlackFrames": false,
+            "errors": []
+          },
+          "l4Critique": {
+            "checkerMode": "subagent",
+            "totalScore": 92,
+            "lenses": {
+              "briefFidelity": 26,
+              "brandConsistency": 26,
+              "continuity": 20,
+              "artifactsSafeZones": 20
+            },
+            "defects": [
+              "Brand name repeated in headline and CTA",
+              "Static keyframes"
+            ],
+            "reasoning": "Centered 9:16 CTA card with cyan Pre-Order button, clean safe zones and zero negativePrompt violations.",
+            "scoredAt": "2026-12-02T12:38:43.766Z"
+          },
+          "costUsd": 0
+        }
+      ],
+      "sealedVersion": 1
+    }
+  ]
+}

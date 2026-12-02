@@ -31,7 +31,7 @@
 
 ## 3. Phase 3 Verification & Exit Gate
 
-- [ ] `pnpm --filter studio build` passes with **0 errors** in both standard mode and `VERCEL=1` mode.
-- [ ] Local dev server renders `/`, `/brands`, `/projects/[id]`, `/shots/[id]`, `/cut`, and `/settings` with zero console/hydration errors.
-- [ ] Sandboxed `<iframe srcDoc>` Brand Kit preview re-themes live when switching `HydroPulse ↔ PulseLedger` or editing palette colors.
-- [ ] Ethics Guardrail Tester blocks biased/harmful prompt live in UI and passes neutral counterfactual prompt.
+- [x] `pnpm --filter studio build` passes with **0 errors** in both standard mode and `VERCEL=1` mode.
+- [x] Local server renders `/`, `/brands`, `/projects/[id]`, `/projects/[id]/shots/[shotId]`, `/projects/[id]/cut`, and `/settings` with zero console/hydration errors and verified `/api/media` HTTP 200/206 streaming.
+- [x] Sandboxed `<iframe srcDoc>` Brand Kit preview re-themes live when switching `HydroPulse ↔ PulseLedger` or editing palette colors.
+- [x] Ethics Guardrail Tester blocks biased/harmful prompt live in UI (`BLOCK`) and passes neutral counterfactual prompt (`PASS`).

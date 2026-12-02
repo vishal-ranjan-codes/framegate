@@ -1,0 +1,16 @@
+{
+  "checkerMode": "subagent",
+  "totalScore": 90,
+  "lenses": {
+    "briefFidelity": 25,
+    "brandConsistency": 25,
+    "continuity": 20,
+    "artifactsSafeZones": 20
+  },
+  "defects": [
+    "Flat generic dark card lacks gym-interior cues",
+    "Static keyframes"
+  ],
+  "reasoning": "Clean 9:16 intro card with cyan HYDROPULSE badge and HYDRATE SMARTER headline, zero negativePrompt violations, clean safe zones.",
+  "scoredAt": "2026-12-02T12:38:42.081Z"
+}

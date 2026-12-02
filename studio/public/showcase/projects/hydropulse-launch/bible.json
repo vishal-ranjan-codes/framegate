@@ -1,0 +1,18 @@
+{
+  "projectId": "hydropulse-launch",
+  "brandId": "hydropulse",
+  "brandSnapshotHash": "fnv1a_2b8bf128",
+  "aspectRatio": "9:16",
+  "targetDurationSec": 15.5,
+  "styleDirectives": [
+    "Dark moody gym interior",
+    "Matte-black bottle with glowing cyan LED hydration ring",
+    "High-contrast rim lighting"
+  ],
+  "negativePrompt": "Never bright daylight; Never clear or transparent plastic bottle; Never cluttered pastel backgrounds",
+  "audio": {
+    "narration": "none",
+    "music": "suno",
+    "captions": "hyperframes"
+  }
+}

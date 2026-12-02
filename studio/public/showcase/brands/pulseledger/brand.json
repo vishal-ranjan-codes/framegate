@@ -1,0 +1,28 @@
+{
+  "id": "pulseledger",
+  "name": "PulseLedger",
+  "tagline": "REAL-TIME TREASURY CLARITY",
+  "palette": {
+    "primary": "#10B981",
+    "secondary": "#1E293B",
+    "bg": "#0B1020",
+    "surface": "#131B2E",
+    "text": "#F8FAFC",
+    "accent": "#34D399"
+  },
+  "fonts": {
+    "display": "'Space Grotesk', sans-serif",
+    "body": "'Inter', sans-serif"
+  },
+  "visualRules": [
+    "Clean slate fintech workspace",
+    "Crisp emerald metric callout cards",
+    "Calm editorial lighting"
+  ],
+  "negativeRules": [
+    "Never messy paper-covered desks",
+    "Never neon pink or cyan cyberpunk"
+  ],
+  "logoPath": "logo.svg",
+  "updatedAt": "2026-12-02T12:34:10.435Z"
+}

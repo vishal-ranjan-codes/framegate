@@ -1,0 +1,18 @@
+{
+  "checkerMode": "subagent",
+  "totalScore": 75,
+  "lenses": {
+    "briefFidelity": 24,
+    "brandConsistency": 17,
+    "continuity": 20,
+    "artifactsSafeZones": 14
+  },
+  "defects": [
+    "Bottle becomes clear/translucent in mid and end frames",
+    "Garbled vertical text on bottle",
+    "Grip slightly low in start frame"
+  ],
+  "promptDiff": "Enforce opaque solid matte-black unbranded cylinder with zero translucency and no text; frame bottle in upper-center",
+  "reasoning": "Bottle material morphs to translucent plastic violating negativePrompt ('Never clear or transparent plastic bottle') and shows garbled bottle text in mid/end frames.",
+  "scoredAt": "2026-12-02T12:56:34.215Z"
+}

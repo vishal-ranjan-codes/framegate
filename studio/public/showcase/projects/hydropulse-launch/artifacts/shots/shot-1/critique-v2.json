@@ -1,0 +1,16 @@
+{
+  "checkerMode": "subagent",
+  "totalScore": 92,
+  "lenses": {
+    "briefFidelity": 27,
+    "brandConsistency": 29,
+    "continuity": 20,
+    "artifactsSafeZones": 16
+  },
+  "defects": [
+    "Faint text near bottle base",
+    "Bottle base near lower safe zone in end.png"
+  ],
+  "reasoning": "Opaque matte-black bottle with glowing cyan LED ring and cyan rim lighting matches bible.json styleDirectives with zero negativePrompt violations (75 -> 92).",
+  "scoredAt": "2026-12-02T12:58:26.561Z"
+}

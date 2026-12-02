@@ -1,0 +1,18 @@
+{
+  "projectId": "pulseledger-launch",
+  "brandId": "pulseledger",
+  "brandSnapshotHash": "fnv1a_311cb7c1",
+  "aspectRatio": "9:16",
+  "targetDurationSec": 8.5,
+  "styleDirectives": [
+    "Clean slate fintech workspace",
+    "Crisp emerald metric callout cards",
+    "Calm editorial lighting"
+  ],
+  "negativePrompt": "Never messy paper-covered desks; Never neon pink or cyan cyberpunk",
+  "audio": {
+    "narration": "none",
+    "music": "shared_bed",
+    "captions": "hyperframes"
+  }
+}
