@@ -15,6 +15,7 @@
       overflow: hidden;
     }
     #root {
+      position: relative;
       width: 100%;
       height: 100%;
       display: flex;
@@ -25,7 +26,17 @@
       background: radial-gradient(circle at 50% 35%, var(--brand-surface), var(--brand-bg) 72%);
       text-align: center;
     }
+    .glow {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 999px;
+      background: var(--brand-primary);
+      opacity: 0.12;
+      pointer-events: none;
+    }
     .pill {
+      position: relative;
       padding: 8px 20px;
       border-radius: 999px;
       border: 1px solid var(--brand-primary);
@@ -35,33 +46,62 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       margin-bottom: 24px;
+      opacity: 0;
     }
     h1 {
+      position: relative;
       font-size: clamp(32px, 6vw, 68px);
       font-weight: 800;
       line-height: 1.08;
       letter-spacing: -0.02em;
+      opacity: 0;
     }
     .bar {
-      width: 96px;
-      height: 4px;
+      position: relative;
+      width: 112px;
+      height: 5px;
       background: var(--brand-primary);
       border-radius: 999px;
       margin: 26px auto;
+      transform-origin: center center;
+      opacity: 0;
     }
     p {
+      position: relative;
       font-family: var(--brand-font-body);
       font-size: clamp(16px, 2.5vw, 24px);
-      opacity: 0.85;
+      opacity: 0;
     }
   </style>
 </head>
 <body>
   <div id="root" data-composition-id="intro-card" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+    <div class="glow"></div>
     <div class="pill">{{BRAND_NAME}}</div>
     <h1>{{HEADLINE}}</h1>
     <div class="bar"></div>
     <p>{{SUBLINE}}</p>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script>
+    (function () {
+      var root = document.getElementById("root");
+      var dur = Number(root && root.getAttribute("data-duration")) || 3;
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(".glow", { scale: 0.5, opacity: 0 }, { scale: 1.15, opacity: 0.16, duration: 0.8, ease: "power2.out" }, 0);
+      tl.fromTo(".pill", { y: -24, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 0.08);
+      tl.fromTo("h1", { y: 36, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.55, ease: "power3.out" }, 0.25);
+      tl.fromTo(".bar", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.45, ease: "power2.out" }, 0.5);
+      tl.fromTo("p", { y: 18, opacity: 0 }, { y: 0, opacity: 0.86, duration: 0.45, ease: "power2.out" }, 0.65);
+      if (dur > 1.4) {
+        tl.to("#root", { opacity: 0.96, duration: 0.2 }, dur - 0.25);
+      }
+      window.__timelines = window.__timelines || {};
+      window.__timelines["intro-card"] = tl;
+      if (window.location.protocol === "about:") {
+        tl.play();
+      }
+    })();
+  </script>
 </body>
 </html>

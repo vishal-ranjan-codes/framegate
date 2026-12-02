@@ -312,6 +312,7 @@ Usage:
         typeof flags.provider === "string" ? (flags.provider as ProviderId) : "kie";
       const musicBackend =
         flags.music === "suno" || flags.music === "none" ? flags.music : "shared_bed";
+      const preset = flags.preset === "saas-30s" ? "saas-30s" : "default";
       console.log(
         JSON.stringify(
           initProject({
@@ -323,6 +324,7 @@ Usage:
             maxBudgetUsd,
             defaultProvider,
             musicBackend,
+            preset,
           }),
           null,
           2,

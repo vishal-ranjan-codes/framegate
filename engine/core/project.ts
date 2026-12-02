@@ -34,6 +34,7 @@ export interface InitProjectInput {
   maxBudgetUsd?: number;
   defaultProvider?: "kie" | "wavespeed" | "hyperframes" | "hitl";
   musicBackend?: "none" | "shared_bed" | "suno";
+  preset?: "default" | "saas-30s";
   shots?: Shot[];
 }
 
@@ -118,6 +119,105 @@ export function buildDefaultShotsFromBrief(
   ];
 }
 
+export function buildSaas30sShotsFromBrief(
+  title: string,
+  brief: string,
+  brand: BrandKit,
+  provider: "kie" | "wavespeed" | "hyperframes" | "hitl" = "kie",
+): Shot[] {
+  const brandStyle = `${brand.visualRules.join("; ")}. Palette: ${brand.palette.primary} on ${brand.palette.bg}`;
+  return [
+    {
+      id: "shot-0",
+      order: 0,
+      title: "Kinetic Typography Hook",
+      kind: "motion_graphic",
+      provider: "hyperframes",
+      dependsOn: [],
+      continuityMode: "none",
+      targetDurationSec: 3,
+      prompt: `${brand.name} kinetic hook: ${brand.tagline}`,
+      overlayText: brand.tagline,
+      templateId: "kinetic-hook",
+      status: "planned",
+      attempts: [],
+    },
+    {
+      id: "shot-1",
+      order: 1,
+      title: "Hero Product Scene",
+      kind: "generative_ai",
+      provider,
+      dependsOn: [],
+      continuityMode: "none",
+      targetDurationSec: 5,
+      prompt: `${title}: ${brief}. ${brandStyle}.`,
+      status: "planned",
+      attempts: [],
+    },
+    {
+      id: "shot-2",
+      order: 2,
+      title: "Agentic UI Callout + B-Roll",
+      kind: "hybrid_overlay",
+      provider,
+      dependsOn: ["shot-1"],
+      continuityMode: "i2v_last_frame",
+      targetDurationSec: 6,
+      prompt: `Seamless continuation from previous shot. ${brief}. ${brandStyle}. Keep lower third clear for UI card.`,
+      overlayText: "Prompt → Tool → Verified",
+      templateId: "ui-callout-card",
+      status: "planned",
+      attempts: [],
+    },
+    {
+      id: "shot-3",
+      order: 3,
+      title: "KPI Proof Metric + B-Roll",
+      kind: "hybrid_overlay",
+      provider,
+      dependsOn: ["shot-2"],
+      continuityMode: "i2v_last_frame",
+      targetDurationSec: 6,
+      prompt: `Seamless continuation showing measurable impact. ${brief}. ${brandStyle}.`,
+      overlayText: "Verified Brand Quality Score",
+      templateId: "metric-callout",
+      status: "planned",
+      attempts: [],
+    },
+    {
+      id: "shot-4",
+      order: 4,
+      title: "Feature Lower-Third + B-Roll",
+      kind: "hybrid_overlay",
+      provider,
+      dependsOn: ["shot-3"],
+      continuityMode: "i2v_last_frame",
+      targetDurationSec: 6,
+      prompt: `Seamless continuation closing feature highlight. ${brief}. ${brandStyle}.`,
+      overlayText: `${brand.name} · ${title}`,
+      templateId: "lower-third",
+      status: "planned",
+      attempts: [],
+    },
+    {
+      id: "shot-5",
+      order: 5,
+      title: "Branded End CTA",
+      kind: "motion_graphic",
+      provider: "hyperframes",
+      dependsOn: [],
+      continuityMode: "none",
+      targetDurationSec: 4,
+      prompt: `${brand.name} closing call-to-action card`,
+      overlayText: `${brand.name} — Get Started`,
+      templateId: "cta-outro",
+      status: "planned",
+      attempts: [],
+    },
+  ];
+}
+
 export function initProject(
   input: InitProjectInput,
   root = getRepoRoot(),
@@ -154,12 +254,19 @@ export function initProject(
 
   const shots =
     input.shots ??
-    buildDefaultShotsFromBrief(
-      input.title,
-      input.brief,
-      brand,
-      input.defaultProvider ?? "kie",
-    );
+    (input.preset === "saas-30s"
+      ? buildSaas30sShotsFromBrief(
+          input.title,
+          input.brief,
+          brand,
+          input.defaultProvider ?? "kie",
+        )
+      : buildDefaultShotsFromBrief(
+          input.title,
+          input.brief,
+          brand,
+          input.defaultProvider ?? "kie",
+        ));
   const dagCheck = validateShotDag(shots);
   if (!dagCheck.valid) {
     throw new Error(`Invalid Shot DAG: ${dagCheck.errors.join("; ")}`);

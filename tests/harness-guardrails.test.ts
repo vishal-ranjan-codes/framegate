@@ -6,7 +6,12 @@ import { createOrUpdateBrand } from "../engine/core/brand.js";
 import { prepareRefinement, recordCritique, sealShot } from "../engine/core/critic.js";
 import { checkShotDependenciesReady, getReadyShots, validateShotDag } from "../engine/core/dag.js";
 import { promoteOverlayToShared } from "../engine/core/library.js";
-import { initProject, readProjectShots, writeProjectShots } from "../engine/core/project.js";
+import {
+  buildSaas30sShotsFromBrief,
+  initProject,
+  readProjectShots,
+  writeProjectShots,
+} from "../engine/core/project.js";
 import { buildKieTaskPayload } from "../engine/providers/kie.js";
 import {
   checkTemplateTokenCompliance,
@@ -344,5 +349,50 @@ describe("FrameGate Harness Guardrails, DAG, CSS Tokens & Ledger", () => {
     });
     expect(wanI2v.model).toBe("wan/2-2-a14b-image-to-video-turbo");
     expect(wanI2v.input.image_url).toBe("https://cdn.example/last.png");
+  });
+
+  it("verifies all 6 shared/templates have zero hardcoded hexes, GSAP timelines, and valid 30s SaaS DAG", () => {
+    const templateIds = [
+      "intro-card",
+      "lower-third",
+      "cta-outro",
+      "kinetic-hook",
+      "ui-callout-card",
+      "metric-callout",
+    ];
+    for (const id of templateIds) {
+      const htmlPath = path.join(process.cwd(), "shared", "templates", id, "index.html");
+      expect(fs.existsSync(htmlPath), `Missing template ${id}`).toBe(true);
+      const html = fs.readFileSync(htmlPath, "utf8");
+      const compliance = checkTemplateTokenCompliance(html);
+      expect(compliance.ok, `${id} has hardcoded hexes: ${compliance.hardcodedHexes.join(", ")}`).toBe(
+        true,
+      );
+      expect(html).toContain("gsap.timeline({ paused: true })");
+      expect(html).toContain(`window.__timelines["${id}"]`);
+    }
+
+    const brand: BrandKit = {
+      id: "pulseledger",
+      name: "PulseLedger",
+      tagline: "Real-Time Treasury Clarity",
+      palette: {
+        primary: "#10B981",
+        secondary: "#1E293B",
+        bg: "#0B1020",
+        surface: "#131B2E",
+        text: "#F8FAFC",
+        accent: "#34D399",
+      },
+      fonts: { display: "Space Grotesk", body: "Inter" },
+      visualRules: ["Clean slate fintech workspace"],
+      negativeRules: ["Never messy desks"],
+      logoPath: "logo.svg",
+      updatedAt: new Date().toISOString(),
+    };
+    const shots = buildSaas30sShotsFromBrief("Launch", "AI finance copilot", brand, "kie");
+    expect(shots).toHaveLength(6);
+    expect(shots.reduce((sum, s) => sum + s.targetDurationSec, 0)).toBe(30);
+    expect(validateShotDag(shots).valid).toBe(true);
   });
 });

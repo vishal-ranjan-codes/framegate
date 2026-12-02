@@ -17,6 +17,24 @@
       "title": "Branded End CTA",
       "path": "templates/cta-outro/index.html",
       "promotedAt": "2026-12-02T12:00:00.000Z"
+    },
+    {
+      "id": "kinetic-hook",
+      "title": "Kinetic Typography Hook",
+      "path": "templates/kinetic-hook/index.html",
+      "promotedAt": "2026-12-02T13:22:00.000Z"
+    },
+    {
+      "id": "ui-callout-card",
+      "title": "Agentic UI Callout Card",
+      "path": "templates/ui-callout-card/index.html",
+      "promotedAt": "2026-12-02T13:22:00.000Z"
+    },
+    {
+      "id": "metric-callout",
+      "title": "Animated KPI Metric Callout",
+      "path": "templates/metric-callout/index.html",
+      "promotedAt": "2026-12-02T13:22:00.000Z"
     }
   ],
   "audio": [

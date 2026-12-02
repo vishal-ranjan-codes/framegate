@@ -343,9 +343,63 @@ export function renderLowerThirdOverlayMp4(opts: {
   return opts.outPath;
 }
 
+function probeDurationSec(videoPath: string): number {
+  const probe = runBin(getFfprobeBin(), [
+    "-v",
+    "error",
+    "-show_entries",
+    "format=duration",
+    "-print_format",
+    "json",
+    videoPath,
+  ]);
+  const dur = Number(
+    (JSON.parse(probe.stdout || "{}") as { format?: { duration?: string } }).format?.duration ?? 0,
+  );
+  return Number.isFinite(dur) ? dur : 0;
+}
+
+function buildConcatOrXfadeGraph(
+  clipPaths: string[],
+  width: number,
+  height: number,
+  xfadeSec: number,
+): string {
+  const scaleFilters: string[] = [];
+  const concatInputs: string[] = [];
+
+  clipPaths.forEach((_, idx) => {
+    scaleFilters.push(
+      `[${idx}:v]scale=${width}:${height}:force_original_aspect_ratio=increase,crop=${width}:${height},fps=30,setsar=1,format=yuv420p,settb=AVTB[v${idx}]`,
+    );
+    concatInputs.push(`[v${idx}]`);
+  });
+
+  if (xfadeSec > 0 && clipPaths.length >= 2) {
+    const durations = clipPaths.map((clip) => probeDurationSec(clip));
+    if (durations.every((d) => d >= 1.5)) {
+      const xfadeSteps: string[] = [];
+      let offset = 0;
+      for (let i = 1; i < clipPaths.length; i++) {
+        offset += durations[i - 1] - xfadeSec;
+        const prev = i === 1 ? "[v0]" : `[xf${i - 1}]`;
+        const next = i === clipPaths.length - 1 ? "[vout]" : `[xf${i}]`;
+        const transition = i % 2 === 1 ? "fade" : "slideleft";
+        xfadeSteps.push(
+          `${prev}[v${i}]xfade=transition=${transition}:duration=${xfadeSec.toFixed(2)}:offset=${Math.max(0.1, offset).toFixed(3)}${next}`,
+        );
+      }
+      return `${scaleFilters.join(";")};${xfadeSteps.join(";")}`;
+    }
+  }
+
+  return `${scaleFilters.join(";")};${concatInputs.join("")}concat=n=${clipPaths.length}:v=1:a=0[vout]`;
+}
+
 /**
- * Normalizes all sealed scene clips to uniform dimensions/fps, stitches them,
- * and mixes the ambient audio bed with fade-out to produce `final/cut.mp4`.
+ * Normalizes all sealed scene clips to uniform dimensions/fps, stitches them
+ * (with optional 0.25s xfade transitions and automatic concat fallback),
+ * and mixes the ambient audio bed + optional narration to produce `final/cut.mp4`.
  */
 export function concatAndMixCut(opts: {
   clipPaths: string[];
@@ -355,101 +409,104 @@ export function concatAndMixCut(opts: {
   width: number;
   height: number;
   targetDurationSec?: number;
+  xfadeSec?: number;
 }): string {
   if (opts.clipPaths.length === 0) {
     throw new Error("Cannot assemble cut: zero clipPaths provided.");
   }
   ensureDir(path.dirname(opts.outPath));
   const ffmpeg = getFfmpegBin();
+  const xfadeSec = opts.xfadeSec ?? 0.25;
 
-  const inputs: string[] = [];
-  const scaleFilters: string[] = [];
-  const concatInputs: string[] = [];
-
-  opts.clipPaths.forEach((clip, idx) => {
-    inputs.push("-i", clip);
-    scaleFilters.push(
-      `[${idx}:v]scale=${opts.width}:${opts.height}:force_original_aspect_ratio=increase,crop=${opts.width}:${opts.height},fps=30,setsar=1,format=yuv420p[v${idx}]`,
-    );
-    concatInputs.push(`[v${idx}]`);
-  });
-
-  const filterGraph = `${scaleFilters.join(";")};${concatInputs.join("")}concat=n=${opts.clipPaths.length}:v=1:a=0[vout]`;
-  const hasBed = Boolean(opts.audioBedPath && fs.existsSync(opts.audioBedPath));
-  const hasNarration = Boolean(opts.narrationPath && fs.existsSync(opts.narrationPath));
-  const audioCapSec = Math.max(5, Math.ceil((opts.targetDurationSec ?? 22) + 1));
-
-  if (hasBed || hasNarration) {
-    let nextIdx = opts.clipPaths.length;
-    const audioFilters: string[] = [];
-    let audioMap = "";
-
-    if (hasBed && hasNarration) {
-      const bedIdx = nextIdx++;
-      const narIdx = nextIdx++;
-      inputs.push("-stream_loop", "-1", "-t", String(audioCapSec), "-i", opts.audioBedPath!);
-      inputs.push("-i", opts.narrationPath!);
-      audioFilters.push(`[${bedIdx}:a]afade=t=in:st=0:d=0.6,volume=0.22[bed]`);
-      audioFilters.push(`[${narIdx}:a]volume=1.0[nar]`);
-      audioFilters.push(`[bed][nar]amix=inputs=2:duration=first:dropout_transition=2[aout]`);
-      audioMap = "[aout]";
-    } else if (hasBed) {
-      const bedIdx = nextIdx++;
-      inputs.push("-stream_loop", "-1", "-t", String(audioCapSec), "-i", opts.audioBedPath!);
-      audioFilters.push(`[${bedIdx}:a]afade=t=in:st=0:d=0.6,volume=0.55[aout]`);
-      audioMap = "[aout]";
-    } else {
-      const narIdx = nextIdx++;
-      inputs.push("-i", opts.narrationPath!);
-      audioFilters.push(`[${narIdx}:a]volume=1.0[aout]`);
-      audioMap = "[aout]";
+  const runStitch = (useXfade: boolean) => {
+    const inputs: string[] = [];
+    for (const clip of opts.clipPaths) {
+      inputs.push("-i", clip);
     }
 
-    const res = runBin(ffmpeg, [
+    const filterGraph = buildConcatOrXfadeGraph(
+      opts.clipPaths,
+      opts.width,
+      opts.height,
+      useXfade ? xfadeSec : 0,
+    );
+    const hasBed = Boolean(opts.audioBedPath && fs.existsSync(opts.audioBedPath));
+    const hasNarration = Boolean(opts.narrationPath && fs.existsSync(opts.narrationPath));
+    const audioCapSec = Math.max(5, Math.ceil((opts.targetDurationSec ?? 22) + 1));
+
+    if (hasBed || hasNarration) {
+      let nextIdx = opts.clipPaths.length;
+      const audioFilters: string[] = [];
+      let audioMap = "";
+
+      if (hasBed && hasNarration) {
+        const bedIdx = nextIdx++;
+        const narIdx = nextIdx++;
+        inputs.push("-stream_loop", "-1", "-t", String(audioCapSec), "-i", opts.audioBedPath!);
+        inputs.push("-i", opts.narrationPath!);
+        audioFilters.push(`[${bedIdx}:a]afade=t=in:st=0:d=0.6,volume=0.22[bed]`);
+        audioFilters.push(`[${narIdx}:a]volume=1.0[nar]`);
+        audioFilters.push(`[bed][nar]amix=inputs=2:duration=first:dropout_transition=2[aout]`);
+        audioMap = "[aout]";
+      } else if (hasBed) {
+        const bedIdx = nextIdx++;
+        inputs.push("-stream_loop", "-1", "-t", String(audioCapSec), "-i", opts.audioBedPath!);
+        audioFilters.push(`[${bedIdx}:a]afade=t=in:st=0:d=0.6,volume=0.55[aout]`);
+        audioMap = "[aout]";
+      } else {
+        const narIdx = nextIdx++;
+        inputs.push("-i", opts.narrationPath!);
+        audioFilters.push(`[${narIdx}:a]volume=1.0[aout]`);
+        audioMap = "[aout]";
+      }
+
+      return runBin(ffmpeg, [
+        "-y",
+        ...inputs,
+        "-filter_complex",
+        `${filterGraph};${audioFilters.join(";")}`,
+        "-map",
+        "[vout]",
+        "-map",
+        audioMap,
+        "-c:v",
+        "libx264",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "192k",
+        "-shortest",
+        "-movflags",
+        "+faststart",
+        opts.outPath,
+      ]);
+    }
+
+    return runBin(ffmpeg, [
       "-y",
       ...inputs,
       "-filter_complex",
-      `${filterGraph};${audioFilters.join(";")}`,
+      filterGraph,
       "-map",
       "[vout]",
-      "-map",
-      audioMap,
       "-c:v",
       "libx264",
       "-pix_fmt",
       "yuv420p",
-      "-c:a",
-      "aac",
-      "-b:a",
-      "192k",
-      "-shortest",
       "-movflags",
       "+faststart",
       opts.outPath,
     ]);
-    if (res.status !== 0) {
-      throw new Error(`concatAndMixCut failed: ${res.stderr}`);
-    }
-    return opts.outPath;
-  }
+  };
 
-  const res = runBin(ffmpeg, [
-    "-y",
-    ...inputs,
-    "-filter_complex",
-    filterGraph,
-    "-map",
-    "[vout]",
-    "-c:v",
-    "libx264",
-    "-pix_fmt",
-    "yuv420p",
-    "-movflags",
-    "+faststart",
-    opts.outPath,
-  ]);
+  let res = runStitch(xfadeSec > 0);
+  if (res.status !== 0 && xfadeSec > 0) {
+    res = runStitch(false);
+  }
   if (res.status !== 0) {
-    throw new Error(`concatAndMixCut (silent) failed: ${res.stderr}`);
+    throw new Error(`concatAndMixCut failed: ${res.stderr}`);
   }
   return opts.outPath;
 }

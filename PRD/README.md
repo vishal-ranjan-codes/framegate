@@ -44,7 +44,7 @@ This folder is the single source of truth for implementing **FrameGate** phase b
 | **Phase 2** | [phase-2-providers-media-and-steering.md](./phase-2-providers-media-and-steering.md) | WaveSpeedAI/Kie (with `uploadAnchorFrame()`)/HyperFrames/HITL, `ffmpeg-static` L1 + `pulse-bed.mp3` `lavfi` synthesis + composer, templates, steering, Vitest evals | **5:42 – 6:02 PM** (20m) | `DONE` |
 | **Phase 3** | [phase-3-nextjs-companion-studio.md](./phase-3-nextjs-companion-studio.md) | Next.js App Router + React 19 Studio, Dual-Mode storage, `<iframe srcDoc>` Brand CSS preview, `shot-2` v1-vs-v2 Inspector, Bias Tester, `/settings` | **6:02 – 6:20 PM** (18m) | `DONE` |
 | **Phase 4** | [phase-4-demo-brands-and-e2e-run.md](./phase-4-demo-brands-and-e2e-run.md) | Seed `HydroPulse` + `PulseLedger`, live `shot-2` v1-fail → v2-seal → `cut.mp4` run, `showcase:sync`, `pnpm test` | **6:20 – 6:40 PM** (20m) | `DONE` |
-| **Phase 5** | [phase-5-vercel-deploy-and-submission.md](./phase-5-vercel-deploy-and-submission.md) | Vercel deploy (`studio`), 1–2 min demo video, `README.md` top links + `roadtoycmu`, incognito & registration check | **Before 7:15 PM** | `PENDING` |
+| **Phase 5** | [phase-5-vercel-deploy-and-submission.md](./phase-5-vercel-deploy-and-submission.md) | Finalize `README.md` (GitHub repo as live link + 1-cmd `pnpm install && pnpm dev` + demo video + `roadtoycmu` + bias evals), push `main`, record 1–2m demo video, incognito check | **Before 7:15 PM** | `PENDING` |
 | **Phase 6** | [phase-6-hyperframes-motion-and-hybrid.md](./phase-6-hyperframes-motion-and-hybrid.md) | Seekable GSAP animations on `shared/templates/`, 3 new SaaS/hybrid templates (`kinetic-hook`, `ui-callout-card`, `metric-callout`), true `<video class="clip">` hybrid compositing & `xfade` | **~10–12m** (Pre-Demo or Post-Submit) | `PENDING` |
 
 ---
@@ -58,4 +58,4 @@ This folder is the single source of truth for implementing **FrameGate** phase b
 - [ ] Human spend confirmation enforced before any paid API call
 - [ ] `.env.example` committed; zero secrets in repo
 - [ ] `.gitignore` allows `!studio/public/showcase/**/*.mp4` for Vercel deployment
-- [ ] Live Vercel link + public Google Drive Demo Video (*Anyone with the link: Viewer*) at top of `README.md` before **7:15 PM IST**
+- [ ] GitHub Repo Link (serving as Live Link per organizer) + public Google Drive Demo Video (*Anyone with the link: Viewer*) + 1-command run at top of `README.md` before **7:15 PM IST**

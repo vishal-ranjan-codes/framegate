@@ -7,8 +7,9 @@ import {
   type L1Check,
 } from "../../studio/lib/domain/schemas.js";
 import { appendRunEvent } from "../core/ledger-fs.js";
-import { ensureDir, getProjectDir, getRepoRoot, readJson, writeJsonAtomic } from "../core/paths.js";
+import { ensureDir, getProjectDir, getRepoRoot, getSharedDir, readJson, writeJsonAtomic } from "../core/paths.js";
 import { readProjectShots } from "../core/project.js";
+import { renderHyperframesComposition } from "../providers/hyperframes.js";
 import { ensureSharedMusicBed } from "./audio.js";
 import { concatAndMixCut, probeVideoL1, renderLowerThirdOverlayMp4 } from "./ffmpeg.js";
 
@@ -65,16 +66,44 @@ export function assembleProjectCut(
         shot.id,
         `v${sealedAttempt.version}-overlay.mp4`,
       );
-      renderLowerThirdOverlayMp4({
-        inputVideoPath: rawClipPath,
-        outPath: overlayOut,
-        width: dims.w,
-        height: dims.h,
-        primaryHex: brand.palette.primary,
-        bgHex: brand.palette.bg,
-        textHex: brand.palette.text,
-        label: shot.overlayText,
-      });
+      const templateId = shot.templateId ?? "lower-third";
+      const templateHtml = path.join(getSharedDir(root), "templates", templateId, "index.html");
+      const tokensCss = path.join(projectDir, "brand-snapshot", "tokens.css");
+      const clipProbe = probeVideoL1(rawClipPath, bible.aspectRatio, 0.5);
+      const clipDur = clipProbe.durationSec > 0.5 ? clipProbe.durationSec : shot.targetDurationSec;
+
+      let renderedViaHyperframes = false;
+      if (fs.existsSync(templateHtml) && fs.existsSync(tokensCss)) {
+        const res = renderHyperframesComposition({
+          templateHtmlPath: templateHtml,
+          tokensCssPath: tokensCss,
+          workDir: path.join(projectDir, "overlays", `${shot.id}-hybrid`),
+          outPath: overlayOut,
+          width: dims.w,
+          height: dims.h,
+          durationSec: Number(clipDur.toFixed(2)),
+          hybridVideoPath: rawClipPath,
+          replacements: {
+            BRAND_NAME: brand.name,
+            HEADLINE: shot.overlayText,
+            SUBLINE: shot.title,
+          },
+        });
+        renderedViaHyperframes = res.usedHyperframes;
+      }
+
+      if (!renderedViaHyperframes) {
+        renderLowerThirdOverlayMp4({
+          inputVideoPath: rawClipPath,
+          outPath: overlayOut,
+          width: dims.w,
+          height: dims.h,
+          primaryHex: brand.palette.primary,
+          bgHex: brand.palette.bg,
+          textHex: brand.palette.text,
+          label: shot.overlayText,
+        });
+      }
       resolvedClips.push(overlayOut);
     } else {
       resolvedClips.push(rawClipPath);

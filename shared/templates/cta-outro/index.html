@@ -15,6 +15,7 @@
       overflow: hidden;
     }
     #root {
+      position: relative;
       width: 100%;
       height: 100%;
       display: flex;
@@ -25,12 +26,24 @@
       text-align: center;
       background: linear-gradient(160deg, var(--brand-bg), var(--brand-secondary));
     }
+    .ring {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 999px;
+      border: 2px solid var(--brand-primary);
+      opacity: 0;
+      pointer-events: none;
+    }
     .brand {
+      position: relative;
       font-size: clamp(28px, 5vw, 56px);
       font-weight: 800;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
+      opacity: 0;
     }
     .cta {
+      position: relative;
       display: inline-block;
       padding: 16px 34px;
       border-radius: var(--brand-radius);
@@ -40,13 +53,31 @@
       font-size: clamp(16px, 2.6vw, 22px);
       font-weight: 700;
       letter-spacing: 0.04em;
+      opacity: 0;
     }
   </style>
 </head>
 <body>
   <div id="root" data-composition-id="cta-outro" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+    <div class="ring"></div>
     <div class="brand">{{BRAND_NAME}}</div>
     <div class="cta">{{HEADLINE}}</div>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo(".ring", { scale: 0.6, opacity: 0 }, { scale: 1.25, opacity: 0.25, duration: 0.9, ease: "power2.out" }, 0);
+      tl.fromTo(".brand", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.12);
+      tl.fromTo(".cta", { scale: 0.82, y: 18, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.7)" }, 0.42);
+      tl.to(".cta", { scale: 1.05, duration: 0.4, ease: "power1.inOut" }, 1.2);
+      tl.to(".cta", { scale: 1, duration: 0.4, ease: "power1.inOut" }, 1.6);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["cta-outro"] = tl;
+      if (window.location.protocol === "about:") {
+        tl.play();
+      }
+    })();
+  </script>
 </body>
 </html>

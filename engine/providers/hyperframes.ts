@@ -46,6 +46,7 @@ export function renderHyperframesComposition(opts: {
   height: number;
   durationSec: number;
   replacements: Record<string, string>;
+  hybridVideoPath?: string;
 }): { usedHyperframes: boolean } {
   ensureDir(opts.workDir);
   ensureDir(path.dirname(opts.outPath));
@@ -59,6 +60,12 @@ export function renderHyperframesComposition(opts: {
     .replaceAll('data-height="1920"', `data-height="${opts.height}"`)
     .replaceAll('data-duration="3"', `data-duration="${opts.durationSec}"`);
 
+  if (opts.hybridVideoPath && fs.existsSync(opts.hybridVideoPath)) {
+    fs.copyFileSync(opts.hybridVideoPath, path.join(opts.workDir, "clip.mp4"));
+    const videoTag = `<video class="clip" src="./clip.mp4" data-start="0" data-duration="${opts.durationSec}" data-track-index="0" muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;"></video>`;
+    html = html.replace("<!-- {{HYBRID_VIDEO_SLOT}} -->", videoTag);
+  }
+
   fs.copyFileSync(opts.tokensCssPath, path.join(opts.workDir, "tokens.css"));
   const indexHtmlPath = path.join(opts.workDir, "index.html");
   fs.writeFileSync(indexHtmlPath, html, "utf8");
@@ -71,7 +78,7 @@ export function renderHyperframesComposition(opts: {
       encoding: "utf8",
       shell: process.platform === "win32",
       env: buildHyperframesEnv(),
-      timeout: 60_000,
+      timeout: 90_000,
     },
   );
 
