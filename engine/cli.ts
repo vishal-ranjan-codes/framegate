@@ -6,13 +6,23 @@ import path from "node:path";
 import ffmpegStatic from "ffmpeg-static";
 import ffprobeStatic from "ffprobe-static";
 import { evaluateEthics } from "../studio/lib/domain/ethics.js";
-import { calculateVideoCac } from "../studio/lib/domain/ledger.js";
+import {
+  calculateVideoCac,
+  checkBudget,
+  requireSpendApproval,
+} from "../studio/lib/domain/ledger.js";
 import type { ProviderId } from "../studio/lib/domain/schemas.js";
 import { createOrUpdateBrand, getBrand, listBrands } from "./core/brand.js";
 import { prepareRefinement, recordCritique, sealShot } from "./core/critic.js";
 import { getReadyShots } from "./core/dag.js";
-import { approveSpendId, readLedger } from "./core/ledger-fs.js";
+import {
+  appendRunEvent,
+  approveSpendId,
+  readLedger,
+  recordProjectSpend,
+} from "./core/ledger-fs.js";
 import { promoteOverlayToShared } from "./core/library.js";
+import { getProjectDir } from "./core/paths.js";
 import {
   initProject,
   listProjects,
@@ -22,6 +32,7 @@ import {
 import { generateShot, ingestHitlClip, inspectShotL1 } from "./core/runner.js";
 import { ensureSharedMusicBed } from "./media/audio.js";
 import { assembleProjectCut } from "./media/composer.js";
+import { generateKieSunoMusic, generateKieTts } from "./providers/kie-audio.js";
 
 function parseFlags(argv: string[]): { positionals: string[]; flags: Record<string, string | boolean> } {
   const positionals: string[] = [];
@@ -131,10 +142,106 @@ Usage:
     return;
   }
 
-  if (group === "audio" && sub === "synth") {
-    const bedPath = ensureSharedMusicBed();
-    console.log(JSON.stringify({ synthesized: true, path: bedPath }, null, 2));
-    return;
+  if (group === "audio") {
+    if (sub === "synth") {
+      const bedPath = ensureSharedMusicBed();
+      console.log(JSON.stringify({ synthesized: true, path: bedPath }, null, 2));
+      return;
+    }
+    if (sub === "suno") {
+      const projectId = rest[0];
+      if (!projectId) throw new Error("Usage: fg audio suno <projectId> [--style \"...\"] [--prompt \"...\"] [--confirm-spend] [--dry-run]");
+      const { flags } = parseFlags(rest.slice(1));
+      const dryRun = Boolean(flags["dry-run"]);
+      const confirmSpend = Boolean(flags["confirm-spend"]);
+      const prompt = String(flags.prompt ?? "Energetic sleek electronic background music for a modern tech product launch");
+      const style = String(flags.style ?? "Modern Electronic, Deep Bass, Crisp Percussion");
+      const ethics = evaluateEthics(`${prompt} ${style}`);
+      if (ethics.blocked) throw new Error(`Ethics guardrail blocked audio prompt: ${ethics.reasons.join("; ")}`);
+
+      const ledger = readLedger(projectId);
+      const est = dryRun ? 0 : 0.06;
+      const approval = requireSpendApproval(ledger, "audio-suno", est, confirmSpend);
+      if (!approval.approved) throw new Error(approval.reason);
+      const budget = checkBudget(ledger, est);
+      if (!budget.ok) throw new Error(budget.reason);
+
+      const outPath = path.join(getProjectDir(projectId), "artifacts", "audio", "suno-bed.mp3");
+      const res = await generateKieSunoMusic({
+        prompt,
+        style,
+        title: `${projectId} Soundtrack`,
+        outPath,
+        instrumental: true,
+        dryRun,
+      });
+      recordProjectSpend(projectId, {
+        id: "audio-suno",
+        timestamp: new Date().toISOString(),
+        shotId: "audio-suno",
+        version: 1,
+        provider: "kie",
+        modelId: "ai-music-api/generate",
+        costUsd: res.costUsd,
+        dryRun,
+      });
+      appendRunEvent(projectId, {
+        timestamp: new Date().toISOString(),
+        projectId,
+        actor: "editor",
+        action: "generate_suno_music",
+        status: "ok",
+        costUsd: res.costUsd,
+        details: { audioPath: res.audioPath, taskId: res.taskId },
+      });
+      console.log(JSON.stringify(res, null, 2));
+      return;
+    }
+    if (sub === "tts") {
+      const projectId = rest[0];
+      const { flags } = parseFlags(rest.slice(1));
+      const text = String(flags.text ?? "");
+      if (!projectId || !text) throw new Error("Usage: fg audio tts <projectId> --text \"...\" [--voice Rachel] [--confirm-spend] [--dry-run]");
+      const ethics = evaluateEthics(text);
+      if (ethics.blocked) throw new Error(`Ethics guardrail blocked TTS script: ${ethics.reasons.join("; ")}`);
+      const dryRun = Boolean(flags["dry-run"]);
+      const confirmSpend = Boolean(flags["confirm-spend"]);
+      const ledger = readLedger(projectId);
+      const est = dryRun ? 0 : Number(((text.length / 1000) * 0.028).toFixed(4));
+      const approval = requireSpendApproval(ledger, "audio-tts", est, confirmSpend);
+      if (!approval.approved) throw new Error(approval.reason);
+      const budget = checkBudget(ledger, est);
+      if (!budget.ok) throw new Error(budget.reason);
+
+      const outPath = path.join(getProjectDir(projectId), "artifacts", "audio", "narration.mp3");
+      const res = await generateKieTts({
+        text,
+        voice: typeof flags.voice === "string" ? flags.voice : "Rachel",
+        outPath,
+        dryRun,
+      });
+      recordProjectSpend(projectId, {
+        id: "audio-tts",
+        timestamp: new Date().toISOString(),
+        shotId: "audio-tts",
+        version: 1,
+        provider: "kie",
+        modelId: "elevenlabs/text-to-speech-v4-turbo",
+        costUsd: res.costUsd,
+        dryRun,
+      });
+      appendRunEvent(projectId, {
+        timestamp: new Date().toISOString(),
+        projectId,
+        actor: "editor",
+        action: "generate_tts",
+        status: "ok",
+        costUsd: res.costUsd,
+        details: { audioPath: res.audioPath, taskId: res.taskId },
+      });
+      console.log(JSON.stringify(res, null, 2));
+      return;
+    }
   }
 
   if (group === "brand") {
@@ -199,7 +306,26 @@ Usage:
       }
       const aspectRatio = flags.aspect === "16:9" ? "16:9" : "9:16";
       const maxBudgetUsd = typeof flags.budget === "string" ? Number(flags.budget) : 1.5;
-      console.log(JSON.stringify(initProject({ id, title, brandId, brief, aspectRatio, maxBudgetUsd }), null, 2));
+      const defaultProvider =
+        typeof flags.provider === "string" ? (flags.provider as ProviderId) : "kie";
+      const musicBackend =
+        flags.music === "suno" || flags.music === "none" ? flags.music : "shared_bed";
+      console.log(
+        JSON.stringify(
+          initProject({
+            id,
+            title,
+            brandId,
+            brief,
+            aspectRatio,
+            maxBudgetUsd,
+            defaultProvider,
+            musicBackend,
+          }),
+          null,
+          2,
+        ),
+      );
       return;
     }
     if (sub === "sync-brand") {

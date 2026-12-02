@@ -32,6 +32,8 @@ export interface InitProjectInput {
   brief: string;
   aspectRatio?: "9:16" | "16:9";
   maxBudgetUsd?: number;
+  defaultProvider?: "kie" | "wavespeed" | "hyperframes" | "hitl";
+  musicBackend?: "none" | "shared_bed" | "suno";
   shots?: Shot[];
 }
 
@@ -52,6 +54,7 @@ export function buildDefaultShotsFromBrief(
   title: string,
   brief: string,
   brand: BrandKit,
+  provider: "kie" | "wavespeed" | "hyperframes" | "hitl" = "kie",
 ): Shot[] {
   return [
     {
@@ -74,10 +77,10 @@ export function buildDefaultShotsFromBrief(
       order: 1,
       title: "Hero Scene",
       kind: "generative_ai",
-      provider: "wavespeed",
+      provider,
       dependsOn: [],
       continuityMode: "none",
-      targetDurationSec: 5,
+      targetDurationSec: 4,
       prompt: `${title}: ${brief}. Visual rules: ${brand.visualRules.join("; ")}.`,
       status: "planned",
       attempts: [],
@@ -87,10 +90,10 @@ export function buildDefaultShotsFromBrief(
       order: 2,
       title: "Continuity Product Close-up + Callout",
       kind: "hybrid_overlay",
-      provider: "wavespeed",
+      provider,
       dependsOn: ["shot-1"],
       continuityMode: "i2v_last_frame",
-      targetDurationSec: 5,
+      targetDurationSec: 4,
       prompt: `Continue seamlessly from previous shot. ${brief}. Maintain ${brand.name} lighting and palette (${brand.palette.primary} on ${brand.palette.bg}).`,
       overlayText: brand.tagline,
       templateId: "lower-third",
@@ -149,7 +152,14 @@ export function initProject(
     updatedAt: now,
   });
 
-  const shots = input.shots ?? buildDefaultShotsFromBrief(input.title, input.brief, brand);
+  const shots =
+    input.shots ??
+    buildDefaultShotsFromBrief(
+      input.title,
+      input.brief,
+      brand,
+      input.defaultProvider ?? "kie",
+    );
   const dagCheck = validateShotDag(shots);
   if (!dagCheck.valid) {
     throw new Error(`Invalid Shot DAG: ${dagCheck.errors.join("; ")}`);
@@ -167,7 +177,7 @@ export function initProject(
     negativePrompt: brand.negativeRules.join("; "),
     audio: {
       narration: "none",
-      music: "shared_bed",
+      music: input.musicBackend ?? "shared_bed",
       captions: "hyperframes",
     },
   });

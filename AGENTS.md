@@ -18,6 +18,7 @@ Before orchestrating any video project, read:
 ## 3. Core CLI Surface (`tsx`)
 - `pnpm fg doctor [--hyperframes]`
 - `pnpm fg ethics check --text "..."`
+- `pnpm fg audio synth | suno <projectId> [--confirm-spend] | tts <projectId> --text "..." [--confirm-spend]`
 - `pnpm fg brand list | show <id> | create ...`
 - `pnpm fg project list | init ... | sync-brand <projectId>`
 - `pnpm fg approve <projectId> <spendId>`

@@ -81,8 +81,16 @@ export function assembleProjectCut(
     }
   }
 
+  const sunoBedPath = path.join(projectDir, "artifacts", "audio", "suno-bed.mp3");
   const audioBedPath =
-    bible.audio.music === "shared_bed" ? ensureSharedMusicBed(root) : undefined;
+    bible.audio.music === "none"
+      ? undefined
+      : bible.audio.music === "suno" && fs.existsSync(sunoBedPath)
+        ? sunoBedPath
+        : ensureSharedMusicBed(root);
+
+  const narrationFile = path.join(projectDir, "artifacts", "audio", "narration.mp3");
+  const narrationPath = fs.existsSync(narrationFile) ? narrationFile : undefined;
 
   const finalDir = path.join(projectDir, "artifacts", "final");
   ensureDir(finalDir);
@@ -91,6 +99,7 @@ export function assembleProjectCut(
   concatAndMixCut({
     clipPaths: resolvedClips,
     audioBedPath,
+    narrationPath,
     outPath: cutPath,
     width: dims.w,
     height: dims.h,

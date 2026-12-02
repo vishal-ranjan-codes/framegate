@@ -5,14 +5,14 @@
 ---
 
 ## OQ-A — P0 Audio Scope (Affects Phase 2 & Phase 4)
-- **Status:** `[LOCKED — Option 1]`
-- **Decision:** Ship P0 with a **100% original locally synthesized `shared/audio/pulse-bed.mp3`** (generated via `ffmpeg-static` `lavfi` harmonic audio synthesis) + FFmpeg fade/mix + HyperFrames kinetic text/captions. Treat AI voiceover TTS (`kokoro-js` or WaveSpeed/Kie TTS) + `Kie.ai Suno` music as **P1 Stretch**.
+- **Status:** `[LOCKED — Updated for Kie.ai Suno + TTS]`
+- **Decision:** Support **Kie.ai Suno instrumental music (`ai-music-api/generate`, `$0.06/req`)** and optional **Kie.ai ElevenLabs TTS (`elevenlabs/text-to-speech-v4-turbo`, `$0.028/1k chars`)** with FFmpeg voice-over auto-ducking (`fg audio suno` / `fg audio tts` behind `--confirm-spend`), keeping the locally synthesized **`shared/audio/pulse-bed.mp3`** as the `$0` offline/dry-run fallback.
 
 ---
 
 ## OQ-B — Primary Live Video Generation Provider & Model (Affects Phase 2 & Phase 4)
-- **Status:** `[LOCKED — Option 1]`
-- **Decision:** **WaveSpeedAI** as primary (`wan` / `seedance` fast 5s 720p endpoint via `/api/v3/{model_id}`), **Kie.ai** as secondary/fallback (`/api/v1/jobs/createTask`), with `uploadAnchorFrame()` for `i2v_last_frame` chaining, and **HyperFrames** (`$0`) for intro/lower-third/CTA + `--dry-run` testing.
+- **Status:** `[LOCKED — Updated to Kie.ai Primary]`
+- **Decision:** **Kie.ai** as primary provider (`veo-3-1` with `veo3_lite` @ `$0.15/clip` 720p as default unified T2V/I2V, plus schema-aware support for `bytedance/seedance-2-mini`, `wan/2-2-a14b-*-turbo`, `grok-imagine/*`), **WaveSpeedAI** as secondary/fallback, and **HyperFrames** (`$0`) for intro/lower-third/CTA + `--dry-run` testing.
 
 ---
 

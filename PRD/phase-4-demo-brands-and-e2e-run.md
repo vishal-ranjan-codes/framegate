@@ -23,15 +23,15 @@
 
 1. **Brief & Shot Plan (`4` scenes, `~15–18s` total):**
    - `shot-0` (`motion_graphic`, `hyperframes`): Branded Intro Card (`"HYDRATE SMARTER"`, `2.5s`, `$0.00`).
-   - `shot-1` (`generative_ai`, `wavespeed`): Athlete gripping matte-black HydroPulse bottle with glowing cyan LED ring in dark gym (`5s`).
-   - `shot-2` (`hybrid_overlay`, `wavespeed` + `hyperframes`, `dependsOn: ["shot-1"]`, `continuityMode: "i2v_last_frame"`):
+   - `shot-1` (`generative_ai`, `kie`): Athlete gripping matte-black HydroPulse bottle with glowing cyan LED ring in dark gym (`veo-3-1` `veo3_lite`, `$0.15`).
+   - `shot-2` (`hybrid_overlay`, `kie` + `hyperframes`, `dependsOn: ["shot-1"]`, `continuityMode: "i2v_last_frame"`):
      - **v1 (Naive 1-Line Prompt):** Deliberately start with an under-specified 1-line prompt (e.g., `"person drinking water from a bottle"` without brand lighting/color/anchor constraints) so the **Disjoint L4 Checker** genuinely rejects `v1` against `bible.json` (brand violation / continuity mismatch).
-     - **v2 (Surgical Refinement + I2V Anchor):** Run `fg refine` applying the surgical prompt diff + uploading `shot-1`'s `last_frame.png` via `uploadAnchorFrame()` → regenerate `v2.mp4` → re-inspect → **`fg seal`**!
+     - **v2 (Surgical Refinement + I2V Anchor):** Run `fg refine` applying the surgical prompt diff + uploading `shot-1`'s `last_frame.png` via `uploadAnchorFrame("kie", ...)` → regenerate `v2.mp4` → re-inspect → **`fg seal`**!
    - `shot-3` (`motion_graphic`, `hyperframes`): Branded End CTA Card (`"HydroPulse — Pre-Order Now"`, `3s`, `$0.00`).
 2. **Real Loop Execution (With Explicit L5 Human Spend Approval):**
    - Run `fg ethics check` + `fg project init`.
    - Execute `fg generate` with `--confirm-spend` (budget cap `$1.50` in `ledger.json`).
-   - Run `fg assemble hydropulse-launch` → produce `artifacts/final/cut.mp4` with `shared/audio/pulse-bed.mp3` & HyperFrames overlays.
+   - Generate original Kie.ai Suno soundtrack (`fg audio suno hydropulse-launch --confirm-spend`, `$0.06`) and run `fg assemble hydropulse-launch` → produce `artifacts/final/cut.mp4` with Suno music & HyperFrames overlays.
 3. **Seed `projects/pulseledger-launch/` Preview Project:**
    - Pre-populate `PulseLedger` project brief, `bible.json`, `brand-snapshot/`, and rendered HyperFrames cards (`$0.00`) for live Brand Kit switching.
 

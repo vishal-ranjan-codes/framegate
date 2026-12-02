@@ -350,6 +350,7 @@ export function renderLowerThirdOverlayMp4(opts: {
 export function concatAndMixCut(opts: {
   clipPaths: string[];
   audioBedPath?: string;
+  narrationPath?: string;
   outPath: string;
   width: number;
   height: number;
@@ -374,20 +375,45 @@ export function concatAndMixCut(opts: {
   });
 
   const filterGraph = `${scaleFilters.join(";")};${concatInputs.join("")}concat=n=${opts.clipPaths.length}:v=1:a=0[vout]`;
+  const hasBed = Boolean(opts.audioBedPath && fs.existsSync(opts.audioBedPath));
+  const hasNarration = Boolean(opts.narrationPath && fs.existsSync(opts.narrationPath));
+  const audioCapSec = Math.max(5, Math.ceil((opts.targetDurationSec ?? 22) + 1));
 
-  if (opts.audioBedPath && fs.existsSync(opts.audioBedPath)) {
-    const audioIdx = opts.clipPaths.length;
-    const audioCapSec = Math.max(5, Math.ceil((opts.targetDurationSec ?? 22) + 1));
-    inputs.push("-stream_loop", "-1", "-t", String(audioCapSec), "-i", opts.audioBedPath);
+  if (hasBed || hasNarration) {
+    let nextIdx = opts.clipPaths.length;
+    const audioFilters: string[] = [];
+    let audioMap = "";
+
+    if (hasBed && hasNarration) {
+      const bedIdx = nextIdx++;
+      const narIdx = nextIdx++;
+      inputs.push("-stream_loop", "-1", "-t", String(audioCapSec), "-i", opts.audioBedPath!);
+      inputs.push("-i", opts.narrationPath!);
+      audioFilters.push(`[${bedIdx}:a]afade=t=in:st=0:d=0.6,volume=0.22[bed]`);
+      audioFilters.push(`[${narIdx}:a]volume=1.0[nar]`);
+      audioFilters.push(`[bed][nar]amix=inputs=2:duration=first:dropout_transition=2[aout]`);
+      audioMap = "[aout]";
+    } else if (hasBed) {
+      const bedIdx = nextIdx++;
+      inputs.push("-stream_loop", "-1", "-t", String(audioCapSec), "-i", opts.audioBedPath!);
+      audioFilters.push(`[${bedIdx}:a]afade=t=in:st=0:d=0.6,volume=0.55[aout]`);
+      audioMap = "[aout]";
+    } else {
+      const narIdx = nextIdx++;
+      inputs.push("-i", opts.narrationPath!);
+      audioFilters.push(`[${narIdx}:a]volume=1.0[aout]`);
+      audioMap = "[aout]";
+    }
+
     const res = runBin(ffmpeg, [
       "-y",
       ...inputs,
       "-filter_complex",
-      `${filterGraph};[${audioIdx}:a]afade=t=in:st=0:d=0.6,volume=0.6[aout]`,
+      `${filterGraph};${audioFilters.join(";")}`,
       "-map",
       "[vout]",
       "-map",
-      "[aout]",
+      audioMap,
       "-c:v",
       "libx264",
       "-pix_fmt",

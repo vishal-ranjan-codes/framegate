@@ -7,6 +7,7 @@ import { prepareRefinement, recordCritique, sealShot } from "../engine/core/crit
 import { checkShotDependenciesReady, getReadyShots, validateShotDag } from "../engine/core/dag.js";
 import { promoteOverlayToShared } from "../engine/core/library.js";
 import { initProject, readProjectShots, writeProjectShots } from "../engine/core/project.js";
+import { buildKieTaskPayload } from "../engine/providers/kie.js";
 import {
   checkTemplateTokenCompliance,
   compileTokensCss,
@@ -310,5 +311,38 @@ describe("FrameGate Harness Guardrails, DAG, CSS Tokens & Ledger", () => {
     );
     const promoted = promoteOverlayToShared("p1", "good.html", "good-tpl", "Good", root);
     expect(fs.existsSync(promoted.promotedPath)).toBe(true);
+  });
+
+  it("maps Kie.ai T2V and I2V anchor payloads accurately per model family", () => {
+    const veoI2v = buildKieTaskPayload({
+      modelId: "veo-3-1",
+      prompt: "Athlete in dark gym",
+      aspectRatio: "9:16",
+      durationSec: 4,
+      anchorUrl: "https://cdn.example/last.png",
+    });
+    expect(veoI2v.model).toBe("veo-3-1");
+    expect(veoI2v.input.generation_type).toBe("FIRST_AND_LAST_FRAMES_2_VIDEO");
+    expect(veoI2v.input.image_urls).toEqual(["https://cdn.example/last.png"]);
+    expect(veoI2v.input.model).toBe("veo3_lite");
+
+    const seedance = buildKieTaskPayload({
+      modelId: "bytedance/seedance-2-mini",
+      prompt: "Close up",
+      aspectRatio: "9:16",
+      durationSec: 5,
+      anchorUrl: "https://cdn.example/last.png",
+    });
+    expect(seedance.input.first_frame_url).toBe("https://cdn.example/last.png");
+
+    const wanI2v = buildKieTaskPayload({
+      modelId: "wan/2-2-a14b-text-to-video-turbo",
+      prompt: "Close up",
+      aspectRatio: "9:16",
+      durationSec: 5,
+      anchorUrl: "https://cdn.example/last.png",
+    });
+    expect(wanI2v.model).toBe("wan/2-2-a14b-image-to-video-turbo");
+    expect(wanI2v.input.image_url).toBe("https://cdn.example/last.png");
   });
 });
