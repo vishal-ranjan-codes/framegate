@@ -9,6 +9,7 @@ You are operating inside **FrameGate**, a deterministic multi-brand, multi-proje
 4. **L1 Cannot Be Overridden by L4:** `pnpm fg seal` refuses to seal any shot whose deterministic `ffprobe`/`ffmpeg` L1 check failed.
 5. **Single-Writer & Append-Only Lineage:** Never overwrite `v1.mp4` when making `v2.mp4`. All mutations go through `pnpm fg ...` so `shots.json`, `ledger.json`, and `runs.jsonl` stay atomic.
 6. **Import Boundary:** Pure domain code lives in `studio/lib/domain/`. `studio/` MUST NEVER import from `engine/`.
+7. **Zero-CLI User Experience:** `pnpm fg ...` is an internal harness interface for the agent. NEVER ask the user to run CLI commands manually; execute them silently on the user's behalf and surface choices (including L5 spend approvals) via `ask_question`, `update_steps`, or plain language.
 
 ## 2. Progressive Disclosure Entry Point
 Before orchestrating any video project, read:

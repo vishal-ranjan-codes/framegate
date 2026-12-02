@@ -55,27 +55,19 @@ function AttemptCard({
   const l4 = attempt.l4Critique;
 
   return (
-    <div
-      className={`rounded-2xl border p-4 space-y-4 ${
-        isSealed
-          ? "border-emerald-500/45 bg-[#0c1614]"
-          : l4 && l4.totalScore < 80
-            ? "border-rose-500/35 bg-[#130d14]"
-            : "border-[#232d42] bg-[#0c121f]"
-      }`}
-    >
+    <div className="rounded-xl border border-white/[0.08] bg-[#111113] p-4 space-y-4">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="text-sm font-bold font-mono text-white">
+          <span className="text-xs font-mono font-semibold text-zinc-100">
             {label} · v{attempt.version}
           </span>
-          <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+          <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-white/[0.06] text-zinc-400">
             {attempt.provider}
             {attempt.modelId ? ` · ${attempt.modelId}` : ""}
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs font-mono text-slate-300">
+          <span className="text-xs font-mono tabular-nums text-zinc-400">
             ${attempt.costUsd.toFixed(3)}
           </span>
           {isSealed && <StatusBadge status="sealed" label="SEALED" />}
@@ -87,8 +79,8 @@ function AttemptCard({
 
       {/* Video Player */}
       <div
-        className={`w-full rounded-xl overflow-hidden border border-[#1d263b] bg-black mx-auto ${
-          aspectRatio === "9:16" ? "max-w-[300px] aspect-[9/16]" : "aspect-video"
+        className={`w-full rounded-lg overflow-hidden border border-white/[0.08] bg-black mx-auto ${
+          aspectRatio === "9:16" ? "max-w-[280px] aspect-[9/16]" : "aspect-video"
         }`}
       >
         <video
@@ -103,21 +95,21 @@ function AttemptCard({
       {/* Extracted Keyframes */}
       {attempt.frameUrls && (
         <div className="space-y-1.5">
-          <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
-            Extracted L1 PNG Keyframes (Checker Evidence)
+          <div className="text-[11px] font-medium text-zinc-400">
+            Extracted L1 Keyframes
           </div>
           <div className="grid grid-cols-4 gap-2">
             {(["start", "mid", "end", "last"] as const).map((k) => (
               <div
                 key={k}
-                className="rounded-lg overflow-hidden border border-[#232d42] bg-black"
+                className="rounded-md overflow-hidden border border-white/[0.08] bg-black"
               >
                 <img
                   src={attempt.frameUrls![k]}
                   alt={`v${attempt.version} ${k} frame`}
                   className="w-full aspect-[9/16] object-cover"
                 />
-                <div className="text-[10px] font-mono text-center py-0.5 text-slate-400 bg-[#070a11]">
+                <div className="text-[10px] font-mono text-center py-0.5 text-zinc-400 bg-[#09090b]">
                   {k}
                 </div>
               </div>
@@ -127,26 +119,26 @@ function AttemptCard({
       )}
 
       {/* L1 Deterministic Badge */}
-      <div className="rounded-xl border border-[#1d263b] bg-[#070a11] p-3 space-y-1.5 text-xs">
+      <div className="rounded-lg border border-white/[0.06] bg-[#09090b] p-3 space-y-1.5 text-xs">
         <div className="flex items-center justify-between">
-          <span className="font-semibold text-slate-200 flex items-center gap-1.5">
+          <span className="font-medium text-zinc-200 flex items-center gap-1.5">
             {l1?.passed ? (
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
             ) : (
               <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
             )}
-            L1 Deterministic FFprobe Check
+            L1 FFprobe Check
           </span>
           <span
-            className={`font-mono font-bold ${
-              l1?.passed ? "text-emerald-300" : "text-rose-300"
+            className={`font-mono font-semibold ${
+              l1?.passed ? "text-emerald-400" : "text-rose-400"
             }`}
           >
             {l1 ? (l1.passed ? "PASS" : "FAIL") : "PENDING"}
           </span>
         </div>
         {l1 && (
-          <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-mono text-slate-400">
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-mono tabular-nums text-zinc-400">
             <span>{l1.durationSec.toFixed(2)}s</span>
             <span>
               {l1.width}x{l1.height}
@@ -161,15 +153,15 @@ function AttemptCard({
       </div>
 
       {/* L4 4-Lens Critique */}
-      <div className="rounded-xl border border-[#1d263b] bg-[#070a11] p-3 space-y-2.5 text-xs">
+      <div className="rounded-lg border border-white/[0.06] bg-[#09090b] p-3 space-y-2.5 text-xs">
         <div className="flex items-center justify-between">
-          <span className="font-semibold text-slate-200 flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-cyan-300" />
-            L4 Disjoint Checker Rubric ({l4?.checkerMode ?? "pending"})
+          <span className="font-medium text-zinc-200 flex items-center gap-1.5">
+            <ShieldCheck className="w-3.5 h-3.5 text-zinc-400" />
+            L4 Checker Rubric ({l4?.checkerMode ?? "pending"})
           </span>
           <span
-            className={`text-sm font-bold font-mono ${
-              l4 && l4.totalScore >= 80 ? "text-emerald-300" : "text-rose-300"
+            className={`text-sm font-semibold font-mono tabular-nums ${
+              l4 && l4.totalScore >= 80 ? "text-emerald-400" : "text-rose-400"
             }`}
           >
             {l4 ? `${l4.totalScore} / 100` : "Not scored"}
@@ -178,28 +170,28 @@ function AttemptCard({
 
         {l4 && (
           <>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
-              <div className="rounded bg-[#0d1320] px-2 py-1.5">
-                <div className="text-slate-400">Brief</div>
-                <div className="text-white font-bold">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono tabular-nums">
+              <div className="rounded bg-[#111113] border border-white/[0.05] px-2.5 py-1.5">
+                <div className="text-zinc-500">Brief</div>
+                <div className="text-zinc-100 font-semibold">
                   {l4.lenses.briefFidelity}/30
                 </div>
               </div>
-              <div className="rounded bg-[#0d1320] px-2 py-1.5">
-                <div className="text-slate-400">Brand</div>
-                <div className="text-white font-bold">
+              <div className="rounded bg-[#111113] border border-white/[0.05] px-2.5 py-1.5">
+                <div className="text-zinc-500">Brand</div>
+                <div className="text-zinc-100 font-semibold">
                   {l4.lenses.brandConsistency}/30
                 </div>
               </div>
-              <div className="rounded bg-[#0d1320] px-2 py-1.5">
-                <div className="text-slate-400">Continuity</div>
-                <div className="text-white font-bold">
+              <div className="rounded bg-[#111113] border border-white/[0.05] px-2.5 py-1.5">
+                <div className="text-zinc-500">Continuity</div>
+                <div className="text-zinc-100 font-semibold">
                   {l4.lenses.continuity}/20
                 </div>
               </div>
-              <div className="rounded bg-[#0d1320] px-2 py-1.5">
-                <div className="text-slate-400">SafeZones</div>
-                <div className="text-white font-bold">
+              <div className="rounded bg-[#111113] border border-white/[0.05] px-2.5 py-1.5">
+                <div className="text-zinc-500">SafeZones</div>
+                <div className="text-zinc-100 font-semibold">
                   {l4.lenses.artifactsSafeZones}/20
                 </div>
               </div>
@@ -207,10 +199,10 @@ function AttemptCard({
 
             {l4.defects.length > 0 && (
               <div className="space-y-1">
-                <div className="text-[11px] font-semibold text-amber-300">
-                  Defects Logged:
+                <div className="text-[11px] font-medium text-amber-400">
+                  Defects Logged
                 </div>
-                <ul className="list-disc pl-4 text-[11px] text-slate-300 space-y-0.5">
+                <ul className="list-disc pl-4 text-[11px] text-zinc-300 space-y-0.5">
                   {l4.defects.map((d) => (
                     <li key={d}>{d}</li>
                   ))}
@@ -219,7 +211,7 @@ function AttemptCard({
             )}
 
             {l4.reasoning && (
-              <p className="text-[11px] text-slate-400 leading-relaxed">
+              <p className="text-[11px] text-zinc-400 leading-relaxed">
                 {l4.reasoning}
               </p>
             )}
@@ -227,11 +219,11 @@ function AttemptCard({
         )}
       </div>
 
-      <div className="rounded-xl bg-[#070a11] border border-[#1d263b] p-3 text-xs space-y-1">
-        <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+      <div className="rounded-lg bg-[#09090b] border border-white/[0.06] p-3 text-xs space-y-1">
+        <div className="text-[11px] font-mono text-zinc-500">
           Prompt Used (v{attempt.version})
         </div>
-        <p className="text-slate-200 leading-relaxed">{attempt.promptUsed}</p>
+        <p className="text-zinc-300 leading-relaxed">{attempt.promptUsed}</p>
       </div>
     </div>
   );
@@ -344,38 +336,38 @@ export function ShotInspectorClient({
   return (
     <div className="space-y-6">
       {/* Header & Shot Switcher */}
-      <section className="rounded-2xl border border-[#232d42] bg-[#0c121f] p-5 space-y-4">
+      <section className="space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 href={`/projects/${projectId}`}
-                className="text-xs text-cyan-300 hover:text-cyan-200 flex items-center gap-1"
+                className="text-xs text-zinc-400 hover:text-zinc-100 flex items-center gap-1 transition"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                Back to Mission Control
+                Project
               </Link>
-              <span className="text-slate-600">·</span>
-              <span className="text-xs font-mono text-cyan-300 font-bold">
+              <span className="text-zinc-700">/</span>
+              <span className="text-xs font-mono text-zinc-200 font-medium">
                 {shot.id}
               </span>
               <StatusBadge status={shot.status} />
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold text-white">
+            <h1 className="text-xl font-semibold tracking-tight text-zinc-100">
               {shot.title}
             </h1>
-            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
-              <span>kind: {shot.kind}</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-zinc-500">
+              <span>{shot.kind}</span>
               <span>·</span>
-              <span>provider: {shot.provider}</span>
+              <span>{shot.provider}</span>
               <span>·</span>
-              <span>duration: {shot.targetDurationSec}s</span>
+              <span>{shot.targetDurationSec}s</span>
               {shot.continuityMode !== "none" && (
                 <>
                   <span>·</span>
-                  <span className="text-indigo-300 flex items-center gap-1">
+                  <span className="text-zinc-300 flex items-center gap-1">
                     <GitBranch className="w-3 h-3" />
-                    {shot.continuityMode} (from {shot.dependsOn.join(", ")})
+                    {shot.continuityMode} ({shot.dependsOn.join(", ")})
                   </span>
                 </>
               )}
@@ -386,10 +378,10 @@ export function ShotInspectorClient({
             <button
               type="button"
               onClick={handleCopyPrompt}
-              className="px-3 py-2 rounded-xl border border-[#2b3752] bg-[#090d16] hover:border-cyan-400 text-xs font-medium text-slate-200 flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-1.5 rounded-lg border border-white/[0.1] bg-zinc-900 hover:bg-zinc-800 text-xs font-medium text-zinc-200 flex items-center gap-1.5 cursor-pointer transition"
             >
-              <ClipboardCopy className="w-3.5 h-3.5 text-cyan-300" />
-              {copiedPrompt ? "Copied!" : "Copy Brand-Locked Prompt"}
+              <ClipboardCopy className="w-3.5 h-3.5 text-zinc-400" />
+              {copiedPrompt ? "Copied!" : "Copy Prompt"}
             </button>
 
             {mode === "local" && shot.status !== "sealed" && (
@@ -398,7 +390,7 @@ export function ShotInspectorClient({
                   type="button"
                   disabled={busy}
                   onClick={() => runAction("generate", { dryRun: true })}
-                  className="px-3 py-2 rounded-xl border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-xs font-semibold text-cyan-200 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg border border-white/[0.1] bg-zinc-900 hover:bg-zinc-800 text-xs font-medium text-zinc-200 cursor-pointer transition"
                 >
                   Generate ($0 Dry-Run)
                 </button>
@@ -406,16 +398,16 @@ export function ShotInspectorClient({
                   type="button"
                   disabled={busy}
                   onClick={() => setShowSpendModal(true)}
-                  className="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-semibold cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-medium cursor-pointer transition"
                 >
-                  Generate Paid (L5 Gate)
+                  Generate Paid (L5)
                 </button>
                 {attempts.length > 0 && (
                   <button
                     type="button"
                     disabled={busy}
                     onClick={() => runAction("inspect")}
-                    className="px-3 py-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-200 text-xs font-semibold cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg border border-white/[0.1] bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-medium cursor-pointer transition"
                   >
                     Run L1 Inspect
                   </button>
@@ -425,25 +417,25 @@ export function ShotInspectorClient({
           </div>
         </div>
 
-        {/* Shot Pills */}
-        <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[#1d263b]">
+        {/* Shot Switcher Strip */}
+        <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/[0.08]">
           {allShots.map((s) => (
             <Link
               key={s.id}
               href={`/projects/${projectId}/shots/${s.id}`}
-              className={`px-2.5 py-1 rounded-lg border text-xs font-mono transition ${
+              className={`px-2.5 py-1 rounded-md border text-xs font-mono transition ${
                 s.id === shot.id
-                  ? "border-cyan-400 bg-cyan-500/15 text-white"
-                  : "border-[#232d42] bg-[#070a11] text-slate-400 hover:text-white"
+                  ? "border-white/25 bg-zinc-100 text-zinc-950 font-medium"
+                  : "border-white/[0.08] bg-[#111113] text-zinc-400 hover:text-zinc-100 hover:border-white/15"
               }`}
             >
-              {s.id} ({s.status})
+              {s.id} · {s.status}
             </Link>
           ))}
         </div>
 
         {actionMsg && (
-          <div className="rounded-lg border border-cyan-500/35 bg-cyan-500/10 px-3 py-2 text-xs text-cyan-200">
+          <div className="rounded-lg border border-white/[0.12] bg-zinc-900 px-3.5 py-2 text-xs text-zinc-200">
             {actionMsg}
           </div>
         )}
@@ -451,16 +443,15 @@ export function ShotInspectorClient({
 
       {/* Surgical Prompt Diff & I2V Anchor Frame */}
       {(hasComparison || latest?.anchorFrameUrl) && (
-        <section className="rounded-2xl border border-[#232d42] bg-[#0c121f] p-5 space-y-4">
+        <section className="rounded-xl border border-white/[0.08] bg-[#111113] p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-              <FileDiff className="w-4 h-4 text-cyan-300" />
-              Surgical Prompt Diff & I2V Continuity Anchor
+            <h2 className="text-sm font-medium text-zinc-100 flex items-center gap-2">
+              <FileDiff className="w-4 h-4 text-zinc-400" />
+              Surgical Prompt Diff & I2V Anchor
             </h2>
             {hasComparison && v1.l4Critique && latest.l4Critique && (
-              <span className="text-xs font-mono text-emerald-300 font-bold">
-                Score Uplift: {v1.l4Critique.totalScore}/100 →{" "}
-                {latest.l4Critique.totalScore}/100
+              <span className="text-xs font-mono tabular-nums text-emerald-400 font-medium">
+                {v1.l4Critique.totalScore}/100 → {latest.l4Critique.totalScore}/100
               </span>
             )}
           </div>
@@ -473,19 +464,19 @@ export function ShotInspectorClient({
             >
               {hasComparison && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                  <div className="rounded-xl border border-rose-500/30 bg-rose-500/5 p-3 space-y-1">
-                    <div className="font-mono text-[11px] text-rose-300 font-semibold">
-                      - v{v1.version} Prompt (Rejected)
+                  <div className="rounded-lg border border-rose-500/25 bg-rose-500/5 p-3 space-y-1">
+                    <div className="font-mono text-[11px] text-rose-400 font-medium">
+                      - v{v1.version} Prompt
                     </div>
-                    <p className="text-slate-300 leading-relaxed">
+                    <p className="text-zinc-300 leading-relaxed">
                       {v1.promptUsed}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3 space-y-1">
-                    <div className="font-mono text-[11px] text-emerald-300 font-semibold">
+                  <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-3 space-y-1">
+                    <div className="font-mono text-[11px] text-emerald-400 font-medium">
                       + v{latest.version} Refined Prompt
                     </div>
-                    <p className="text-slate-200 leading-relaxed">
+                    <p className="text-zinc-200 leading-relaxed">
                       {latest.promptUsed}
                     </p>
                   </div>
@@ -493,11 +484,11 @@ export function ShotInspectorClient({
               )}
 
               {latest?.l4Critique?.promptDiff && (
-                <div className="rounded-xl border border-cyan-500/30 bg-[#070a11] p-3 text-xs">
-                  <span className="font-mono text-cyan-300 font-semibold">
-                    Checker / Refinement Diff Note:{" "}
+                <div className="rounded-lg border border-white/[0.06] bg-[#09090b] p-3 text-xs">
+                  <span className="font-mono text-zinc-400 font-medium">
+                    Diff Note:{" "}
                   </span>
-                  <span className="text-slate-200">
+                  <span className="text-zinc-200">
                     {latest.l4Critique.promptDiff}
                   </span>
                 </div>
@@ -505,14 +496,14 @@ export function ShotInspectorClient({
             </div>
 
             {latest?.anchorFrameUrl && (
-              <div className="lg:col-span-3 rounded-xl border border-indigo-500/35 bg-[#070a11] p-3 space-y-2">
-                <div className="text-[11px] font-mono text-indigo-300 font-semibold">
-                  Upstream I2V Anchor Frame
+              <div className="lg:col-span-3 rounded-lg border border-white/[0.08] bg-[#09090b] p-3 space-y-2">
+                <div className="text-[11px] font-mono text-zinc-400">
+                  Upstream I2V Anchor
                 </div>
                 <img
                   src={latest.anchorFrameUrl}
                   alt="Upstream anchor frame"
-                  className="w-full max-h-48 object-contain rounded-lg bg-black"
+                  className="w-full max-h-48 object-contain rounded bg-black"
                 />
               </div>
             )}
@@ -522,12 +513,12 @@ export function ShotInspectorClient({
 
       {/* Side-by-Side Attempts */}
       {attempts.length > 2 && (
-        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#232d42] bg-[#0c121f] px-4 py-2.5 text-xs">
-          <span className="font-mono text-slate-400">Compare Versions:</span>
+        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-white/[0.08] bg-[#111113] px-4 py-2 text-xs">
+          <span className="font-mono text-zinc-400">Compare:</span>
           <select
             value={leftIdx}
             onChange={(e) => setLeftIdx(Number(e.target.value))}
-            className="px-2 py-1 rounded bg-[#070a11] border border-[#232d42] font-mono text-slate-200"
+            className="px-2 py-1 rounded bg-[#09090b] border border-white/[0.1] font-mono text-zinc-200"
           >
             {attempts.map((a, idx) => (
               <option key={a.version} value={idx}>
@@ -538,7 +529,7 @@ export function ShotInspectorClient({
           <select
             value={rightIdx}
             onChange={(e) => setRightIdx(Number(e.target.value))}
-            className="px-2 py-1 rounded bg-[#070a11] border border-[#232d42] font-mono text-slate-200"
+            className="px-2 py-1 rounded bg-[#09090b] border border-white/[0.1] font-mono text-zinc-200"
           >
             {attempts.map((a, idx) => (
               <option key={a.version} value={idx}>
@@ -550,18 +541,18 @@ export function ShotInspectorClient({
       )}
 
       {attempts.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#2b3752] bg-[#0c121f] p-10 text-center space-y-2">
-          <Play className="w-8 h-8 text-slate-500 mx-auto" />
-          <h3 className="text-sm font-semibold text-white">
-            No generated attempts yet for {shot.id}
+        <div className="rounded-xl border border-dashed border-white/[0.1] bg-[#111113] p-10 text-center space-y-2">
+          <Play className="w-7 h-7 text-zinc-600 mx-auto" />
+          <h3 className="text-sm font-medium text-zinc-200">
+            No attempts yet for {shot.id}
           </h3>
-          <p className="text-xs text-slate-400">
-            Run <code className="text-cyan-300">pnpm fg generate {projectId} {shot.id}</code>{" "}
-            or upload a clip via the HITL Dropzone below.
+          <p className="text-xs text-zinc-500">
+            Run <code className="text-zinc-300">pnpm fg generate {projectId} {shot.id}</code>{" "}
+            or drop an <code className="text-zinc-300">.mp4</code> below.
           </p>
         </div>
       ) : hasComparison ? (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <AttemptCard
             attempt={v1}
             label="Baseline"
@@ -587,20 +578,18 @@ export function ShotInspectorClient({
       )}
 
       {/* HITL Dropzone */}
-      <section className="rounded-2xl border border-[#232d42] bg-[#0c121f] p-5 space-y-3">
+      <section className="rounded-xl border border-white/[0.08] bg-[#111113] p-5 space-y-3">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-              <Upload className="w-4 h-4 text-purple-300" />
+            <h2 className="text-sm font-medium text-zinc-100 flex items-center gap-2">
+              <Upload className="w-4 h-4 text-zinc-400" />
               HITL Web Bridge (.mp4 Dropzone)
             </h2>
-            <p className="text-xs text-slate-400">
-              Generate in Google Flow, Higgsfield, or OpenArt using the copied
-              brand-locked prompt, then drop the resulting <code>.mp4</code>{" "}
-              here to run L1 FFprobe + Keyframe extraction.
+            <p className="text-xs text-zinc-400 mt-0.5">
+              Drop an externally generated <code className="text-zinc-300">.mp4</code> here to run L1 FFprobe + keyframe extraction.
             </p>
           </div>
-          <span className="text-[11px] font-mono text-purple-300">
+          <span className="text-[11px] font-mono text-zinc-400">
             $0 API Spend
           </span>
         </div>
@@ -619,20 +608,20 @@ export function ShotInspectorClient({
             const dropped = e.dataTransfer.files?.[0];
             if (dropped) void handleHitlUpload(dropped);
           }}
-          className={`flex flex-col items-center justify-center rounded-xl border border-dashed p-6 text-center transition ${
+          className={`flex flex-col items-center justify-center rounded-lg border border-dashed p-6 text-center transition ${
             mode === "showcase"
-              ? "border-slate-700 bg-[#090d16] opacity-70 cursor-not-allowed"
+              ? "border-white/[0.08] bg-[#09090b] opacity-60 cursor-not-allowed"
               : dragActive
-                ? "border-purple-400 bg-purple-500/20 cursor-copy"
-                : "border-purple-500/40 bg-purple-500/5 hover:bg-purple-500/10 cursor-pointer"
+                ? "border-white/40 bg-white/[0.06] cursor-copy"
+                : "border-white/[0.12] bg-[#09090b] hover:border-white/25 cursor-pointer"
           }`}
         >
-          <Sparkles className="w-5 h-5 text-purple-300 mb-2" />
-          <span className="text-xs font-medium text-slate-200">
+          <Sparkles className="w-4 h-4 text-zinc-400 mb-2" />
+          <span className="text-xs font-medium text-zinc-300">
             {hitlUploading
               ? "Ingesting & inspecting .mp4..."
               : mode === "showcase"
-                ? "HITL Upload disabled in Vercel Showcase Mode (run locally via `pnpm dev`)"
+                ? "HITL Upload disabled in Showcase Mode (run locally via `pnpm dev`)"
                 : "Click to select or drop an .mp4 clip for HITL ingest"}
           </span>
           <input
@@ -648,19 +637,19 @@ export function ShotInspectorClient({
       {/* L5 Human Spend Confirmation Modal */}
       {showSpendModal && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-2xl border border-amber-500/40 bg-[#0d1320] p-6 space-y-4">
-            <div className="flex items-center gap-2 text-amber-300 font-bold">
-              <AlertTriangle className="w-5 h-5" />
+          <div className="w-full max-w-md rounded-xl border border-white/[0.12] bg-[#111113] p-6 space-y-4 shadow-2xl">
+            <div className="flex items-center gap-2 text-amber-400 font-semibold text-sm">
+              <AlertTriangle className="w-4 h-4" />
               L5 Human Spend Gate Confirmation
             </div>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-xs text-zinc-300 leading-relaxed">
               Generating <strong>{shot.id}</strong> via{" "}
-              <code className="text-cyan-300">{selectedProvider}</code> will submit
+              <code className="text-zinc-100">{selectedProvider}</code> will submit
               a paid video job against your configured API key and record spend
-              in <code>ledger.json</code>.
+              in <code className="text-zinc-100">ledger.json</code>.
             </p>
-            <label className="block space-y-1 text-xs">
-              <span className="text-slate-400">Provider Adapter</span>
+            <label className="block space-y-1.5 text-xs">
+              <span className="text-zinc-400">Provider Adapter</span>
               <select
                 value={selectedProvider}
                 onChange={(e) =>
@@ -668,7 +657,7 @@ export function ShotInspectorClient({
                     e.target.value as "wavespeed" | "kie" | "hyperframes" | "hitl",
                   )
                 }
-                className="w-full px-2.5 py-1.5 rounded-lg bg-[#070a11] border border-[#232d42] font-mono text-white"
+                className="w-full px-2.5 py-1.5 rounded-lg bg-[#09090b] border border-white/[0.1] font-mono text-zinc-100"
               >
                 <option value="wavespeed">wavespeed (WaveSpeedAI)</option>
                 <option value="kie">kie (Kie.ai)</option>
@@ -680,7 +669,7 @@ export function ShotInspectorClient({
               <button
                 type="button"
                 onClick={() => setShowSpendModal(false)}
-                className="px-3.5 py-2 rounded-lg border border-[#232d42] text-xs text-slate-300 cursor-pointer"
+                className="px-3.5 py-1.5 rounded-lg border border-white/[0.1] text-xs text-zinc-300 hover:bg-white/[0.05] cursor-pointer"
               >
                 Cancel
               </button>
@@ -688,7 +677,7 @@ export function ShotInspectorClient({
                 type="button"
                 disabled={busy}
                 onClick={() => runAction("generate", { confirmSpend: true })}
-                className="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs cursor-pointer"
+                className="px-3.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-medium text-xs cursor-pointer"
               >
                 {busy ? "Generating..." : "Confirm Paid Spend & Generate"}
               </button>

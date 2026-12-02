@@ -5,6 +5,8 @@ description: Orchestrate multi-brand, multi-project AI video generation and edit
 
 # FrameGate Orchestration Skill
 
+> **User-Facing Entry Points:** For interactive, zero-CLI user flows, prefer `/create-video`, `/brand-kit`, `/refine-shot`, or `/studio`. Never ask the user to type `pnpm fg ...` commands—run them silently and surface decisions via `ask_question`.
+
 ## Stage 1 — Director (Direction & Guardrails)
 1. Verify or create the target Brand Kit (`pnpm fg brand list` / `create`).
 2. Run pre-flight ethics check on the user's brief (`pnpm fg ethics check --text "..."`). Halt immediately if blocked.

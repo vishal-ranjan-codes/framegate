@@ -234,18 +234,12 @@ export function BrandManagerClient({
       {/* Header + Brand Switcher */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
-          <div className="text-xs font-mono uppercase tracking-[0.16em] text-cyan-300 flex items-center gap-1.5">
-            <Palette className="w-3.5 h-3.5" />
-            CSS Custom Property Brand Engine
-          </div>
-          <h1 className="text-2xl font-bold text-white mt-1">
-            Brand Kit Manager & Live Template Sandbox
+          <h1 className="text-xl font-semibold tracking-tight text-zinc-100">
+            Brand Kits & Live Template Sandbox
           </h1>
-          <p className="text-sm text-slate-400">
-            Switch brands or tweak palette tokens below — all 3 HyperFrames
-            HTML templates re-theme instantly inside sandboxed{" "}
-            <code className="text-cyan-300">&lt;iframe srcDoc&gt;</code>{" "}
-            containers.
+          <p className="text-xs text-zinc-400 mt-0.5">
+            Switch brands or tweak palette tokens below — all HyperFrames HTML templates re-theme instantly inside sandboxed{" "}
+            <code className="text-zinc-300">&lt;iframe srcDoc&gt;</code> containers.
           </p>
         </div>
 
@@ -255,14 +249,14 @@ export function BrandManagerClient({
               key={b.id}
               type="button"
               onClick={() => selectBrand(b)}
-              className={`px-3.5 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 transition cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-2 transition cursor-pointer ${
                 !creatingNew && selectedId === b.id
-                  ? "border-cyan-400 bg-cyan-500/15 text-white"
-                  : "border-[#232d42] bg-[#0e1422] text-slate-300 hover:border-slate-500"
+                  ? "border-white/25 bg-zinc-100 text-zinc-950"
+                  : "border-white/[0.08] bg-[#111113] text-zinc-300 hover:border-white/20"
               }`}
             >
               <span
-                className="w-2.5 h-2.5 rounded-full"
+                className="w-2 h-2 rounded-full"
                 style={{ backgroundColor: b.palette.primary }}
               />
               {b.name}
@@ -272,7 +266,7 @@ export function BrandManagerClient({
             <button
               type="button"
               onClick={startNewBrand}
-              className="px-3.5 py-2 rounded-xl border border-dashed border-[#364466] hover:border-cyan-400 text-xs font-semibold text-cyan-300 flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-1.5 rounded-lg border border-dashed border-white/[0.15] hover:border-white/30 text-xs font-medium text-zinc-300 flex items-center gap-1.5 cursor-pointer transition"
             >
               <Plus className="w-3.5 h-3.5" />
               New Brand Kit
@@ -282,7 +276,7 @@ export function BrandManagerClient({
       </div>
 
       {isUsingFallbackPresets && (
-        <div className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-3 text-xs text-cyan-200 flex items-center justify-between gap-3">
+        <div className="rounded-lg border border-white/[0.1] bg-[#111113] px-4 py-2.5 text-xs text-zinc-300 flex items-center justify-between gap-3">
           <span>
             Showing built-in <strong>HydroPulse</strong> &{" "}
             <strong>PulseLedger</strong> sandbox presets (no brands seeded on
@@ -295,10 +289,10 @@ export function BrandManagerClient({
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         {/* Left: Brand Token Editor */}
-        <section className="xl:col-span-5 rounded-2xl border border-[#232d42] bg-[#0c121f] p-5 space-y-5">
+        <section className="xl:col-span-5 rounded-xl border border-white/[0.08] bg-[#111113] p-5 space-y-5">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-cyan-300" />
+            <h2 className="text-sm font-medium text-zinc-100 flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-zinc-400" />
               {creatingNew ? "New Brand Kit" : `Editing: ${draft.name}`}
             </h2>
             <div className="flex items-center gap-2">
@@ -310,7 +304,7 @@ export function BrandManagerClient({
                     availableBrands[0];
                   if (orig) selectBrand(orig);
                 }}
-                className="p-1.5 rounded-lg border border-[#232d42] text-slate-400 hover:text-white cursor-pointer"
+                className="p-1.5 rounded-lg border border-white/[0.08] text-zinc-400 hover:text-zinc-100 cursor-pointer transition"
                 title="Reset changes"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -319,7 +313,7 @@ export function BrandManagerClient({
                 type="button"
                 onClick={handleSaveBrand}
                 disabled={saving}
-                className="px-3 py-1.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold text-xs flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-medium text-xs flex items-center gap-1.5 cursor-pointer transition"
               >
                 <Save className="w-3.5 h-3.5" />
                 {saving
@@ -335,8 +329,8 @@ export function BrandManagerClient({
             <div
               className={`rounded-lg border px-3 py-2 text-xs flex items-center gap-2 ${
                 statusMsg.kind === "error"
-                  ? "border-rose-500/40 bg-rose-500/10 text-rose-200"
-                  : "border-cyan-500/35 bg-cyan-500/10 text-cyan-200"
+                  ? "border-rose-500/35 bg-rose-500/10 text-rose-200"
+                  : "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
               }`}
             >
               <Check className="w-3.5 h-3.5 shrink-0" />
@@ -346,7 +340,7 @@ export function BrandManagerClient({
 
           <div className="grid grid-cols-2 gap-3">
             <label className="space-y-1 text-xs">
-              <span className="text-slate-400">Brand ID (slug)</span>
+              <span className="text-zinc-400">Brand ID (slug)</span>
               <input
                 value={draft.id}
                 disabled={!creatingNew && !isUsingFallbackPresets}
@@ -358,44 +352,44 @@ export function BrandManagerClient({
                       .replace(/[^a-z0-9-]/g, ""),
                   })
                 }
-                className="w-full px-2.5 py-1.5 rounded-lg bg-[#070a11] border border-[#232d42] font-mono text-cyan-300 disabled:opacity-60"
+                className="w-full px-2.5 py-1.5 rounded-lg bg-[#09090b] border border-white/[0.1] font-mono text-zinc-200 disabled:opacity-60 focus:outline-none focus:border-white/30"
               />
             </label>
             <label className="space-y-1 text-xs">
-              <span className="text-slate-400">Brand Name</span>
+              <span className="text-zinc-400">Brand Name</span>
               <input
                 value={draft.name}
                 onChange={(e) => setDraft({ ...draft, name: e.target.value })}
-                className="w-full px-2.5 py-1.5 rounded-lg bg-[#070a11] border border-[#232d42] text-white"
+                className="w-full px-2.5 py-1.5 rounded-lg bg-[#09090b] border border-white/[0.1] text-zinc-100 focus:outline-none focus:border-white/30"
               />
             </label>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label className="space-y-1 text-xs">
-              <span className="text-slate-400">Tagline / Preview Headline</span>
+              <span className="text-zinc-400">Tagline / Preview Headline</span>
               <input
                 value={headlineOverride}
                 onChange={(e) => {
                   setHeadlineOverride(e.target.value);
                   setDraft({ ...draft, tagline: e.target.value });
                 }}
-                className="w-full px-2.5 py-1.5 rounded-lg bg-[#070a11] border border-[#232d42] text-white"
+                className="w-full px-2.5 py-1.5 rounded-lg bg-[#09090b] border border-white/[0.1] text-zinc-100 focus:outline-none focus:border-white/30"
               />
             </label>
             <label className="space-y-1 text-xs">
-              <span className="text-slate-400">Preview Subline</span>
+              <span className="text-zinc-400">Preview Subline</span>
               <input
                 value={sublineOverride}
                 onChange={(e) => setSublineOverride(e.target.value)}
-                className="w-full px-2.5 py-1.5 rounded-lg bg-[#070a11] border border-[#232d42] text-white"
+                className="w-full px-2.5 py-1.5 rounded-lg bg-[#09090b] border border-white/[0.1] text-zinc-100 focus:outline-none focus:border-white/30"
               />
             </label>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label className="space-y-1 text-xs">
-              <span className="text-slate-400">Display Font</span>
+              <span className="text-zinc-400">Display Font</span>
               <input
                 value={draft.fonts.display}
                 onChange={(e) =>
@@ -404,11 +398,11 @@ export function BrandManagerClient({
                     fonts: { ...draft.fonts, display: e.target.value },
                   })
                 }
-                className="w-full px-2.5 py-1.5 rounded-lg bg-[#070a11] border border-[#232d42] font-mono text-xs text-slate-200"
+                className="w-full px-2.5 py-1.5 rounded-lg bg-[#09090b] border border-white/[0.1] font-mono text-xs text-zinc-200 focus:outline-none focus:border-white/30"
               />
             </label>
             <label className="space-y-1 text-xs">
-              <span className="text-slate-400">Body Font</span>
+              <span className="text-zinc-400">Body Font</span>
               <input
                 value={draft.fonts.body}
                 onChange={(e) =>
@@ -417,23 +411,23 @@ export function BrandManagerClient({
                     fonts: { ...draft.fonts, body: e.target.value },
                   })
                 }
-                className="w-full px-2.5 py-1.5 rounded-lg bg-[#070a11] border border-[#232d42] font-mono text-xs text-slate-200"
+                className="w-full px-2.5 py-1.5 rounded-lg bg-[#09090b] border border-white/[0.1] font-mono text-xs text-zinc-200 focus:outline-none focus:border-white/30"
               />
             </label>
           </div>
 
           {/* Color Pickers */}
           <div className="space-y-2">
-            <div className="text-xs font-medium text-slate-300">
-              Palette Tokens (`--brand-*`)
+            <div className="text-xs font-medium text-zinc-300">
+              Palette Tokens (<code className="text-zinc-400">--brand-*</code>)
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {(
                 Object.keys(draft.palette) as Array<keyof BrandKit["palette"]>
               ).map((key) => (
                 <label
                   key={key}
-                  className="flex items-center gap-2 rounded-xl bg-[#070a11] border border-[#232d42] p-2 cursor-pointer"
+                  className="flex items-center gap-2 rounded-lg bg-[#09090b] border border-white/[0.08] p-2 cursor-pointer hover:border-white/20 transition"
                 >
                   <input
                     type="color"
@@ -447,13 +441,13 @@ export function BrandManagerClient({
                         },
                       })
                     }
-                    className="w-7 h-7 rounded bg-transparent border-0 cursor-pointer"
+                    className="w-6 h-6 rounded bg-transparent border-0 cursor-pointer"
                   />
                   <div className="min-w-0">
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                    <div className="text-[10px] uppercase tracking-wider text-zinc-500">
                       {key}
                     </div>
-                    <div className="text-xs font-mono text-slate-100 truncate">
+                    <div className="text-xs font-mono text-zinc-200 truncate">
                       {draft.palette[key]}
                     </div>
                   </div>
@@ -465,7 +459,7 @@ export function BrandManagerClient({
           {/* Visual & Negative Rules */}
           <div className="grid grid-cols-1 gap-3">
             <label className="space-y-1 text-xs">
-              <span className="text-slate-400">
+              <span className="text-zinc-400">
                 Visual Directives (one per line)
               </span>
               <textarea
@@ -480,11 +474,11 @@ export function BrandManagerClient({
                       .filter(Boolean),
                   })
                 }
-                className="w-full px-2.5 py-1.5 rounded-lg bg-[#070a11] border border-[#232d42] text-xs text-slate-200"
+                className="w-full px-2.5 py-1.5 rounded-lg bg-[#09090b] border border-white/[0.1] text-xs text-zinc-200 focus:outline-none focus:border-white/30"
               />
             </label>
             <label className="space-y-1 text-xs">
-              <span className="text-slate-400">
+              <span className="text-zinc-400">
                 Negative Guardrails (one per line)
               </span>
               <textarea
@@ -499,18 +493,18 @@ export function BrandManagerClient({
                       .filter(Boolean),
                   })
                 }
-                className="w-full px-2.5 py-1.5 rounded-lg bg-[#070a11] border border-[#232d42] text-xs text-rose-200"
+                className="w-full px-2.5 py-1.5 rounded-lg bg-[#09090b] border border-white/[0.1] text-xs text-rose-200 focus:outline-none focus:border-white/30"
               />
             </label>
           </div>
 
           {/* Live Compiled tokens.css */}
           <div className="space-y-1.5">
-            <div className="text-xs font-medium text-slate-300 flex items-center gap-1.5">
-              <Code2 className="w-3.5 h-3.5 text-cyan-300" />
-              Compiled <code>tokens.css</code>
+            <div className="text-xs font-medium text-zinc-300 flex items-center gap-1.5">
+              <Code2 className="w-3.5 h-3.5 text-zinc-400" />
+              Compiled <code className="text-zinc-300">tokens.css</code>
             </div>
-            <pre className="rounded-xl bg-[#070a11] border border-[#1d263b] p-3 text-[11px] font-mono text-cyan-200 overflow-x-auto leading-relaxed">
+            <pre className="rounded-lg bg-[#09090b] border border-white/[0.06] p-3 text-[11px] font-mono text-zinc-300 overflow-x-auto leading-relaxed">
               {tokensCss}
             </pre>
           </div>
@@ -519,18 +513,18 @@ export function BrandManagerClient({
         {/* Right: Sandboxed Iframe Live Template Previews */}
         <section className="xl:col-span-7 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-              <Eye className="w-4 h-4 text-cyan-300" />
-              Sandboxed HyperFrames Template Previews ({templates.length})
+            <h2 className="text-sm font-medium text-zinc-100 flex items-center gap-2">
+              <Eye className="w-4 h-4 text-zinc-400" />
+              Sandboxed Template Previews ({templates.length})
             </h2>
-            <div className="inline-flex rounded-lg border border-[#232d42] bg-[#0c121f] p-0.5 text-xs">
+            <div className="inline-flex rounded-lg border border-white/[0.08] bg-[#111113] p-0.5 text-xs">
               <button
                 type="button"
                 onClick={() => setAspect("9:16")}
-                className={`px-2.5 py-1 rounded-md font-mono cursor-pointer ${
+                className={`px-2.5 py-1 rounded-md font-mono cursor-pointer transition ${
                   aspect === "9:16"
-                    ? "bg-cyan-400 text-slate-950 font-semibold"
-                    : "text-slate-400"
+                    ? "bg-zinc-100 text-zinc-950 font-medium"
+                    : "text-zinc-400 hover:text-zinc-200"
                 }`}
               >
                 9:16
@@ -538,10 +532,10 @@ export function BrandManagerClient({
               <button
                 type="button"
                 onClick={() => setAspect("16:9")}
-                className={`px-2.5 py-1 rounded-md font-mono cursor-pointer ${
+                className={`px-2.5 py-1 rounded-md font-mono cursor-pointer transition ${
                   aspect === "16:9"
-                    ? "bg-cyan-400 text-slate-950 font-semibold"
-                    : "text-slate-400"
+                    ? "bg-zinc-100 text-zinc-950 font-medium"
+                    : "text-zinc-400 hover:text-zinc-200"
                 }`}
               >
                 16:9
@@ -561,18 +555,18 @@ export function BrandManagerClient({
               return (
                 <div
                   key={tpl.id}
-                  className="rounded-2xl border border-[#232d42] bg-[#0c121f] p-3 space-y-2.5"
+                  className="rounded-xl border border-white/[0.08] bg-[#111113] p-3 space-y-2.5"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-white">
+                    <span className="text-xs font-medium text-zinc-100">
                       {tpl.title}
                     </span>
-                    <span className="text-[10px] font-mono text-slate-400">
+                    <span className="text-[10px] font-mono text-zinc-500">
                       {tpl.id}
                     </span>
                   </div>
                   <div
-                    className={`w-full rounded-xl overflow-hidden border border-[#1d263b] bg-black ${
+                    className={`w-full rounded-lg overflow-hidden border border-white/[0.08] bg-black ${
                       aspect === "9:16" ? "aspect-[9/16]" : "aspect-video"
                     }`}
                   >
